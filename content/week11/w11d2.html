@@ -1,0 +1,725 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lecture 23: Linear Algebra Review (continued) &#8212; Math 453 Lecture Notes</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/week11/w11d2';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Lecture 24: Higher Matrix Theory &amp; Adjacency Matrix Intro" href="w11d3.html" />
+    <link rel="prev" title="Lecture 22: Linear Algebra Review" href="w11d1.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Math 453 Lecture Notes</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Welcome!
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1--Sets &amp; Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week1/w1d1.html">Lecture 1: Basics of Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week1/w1d2.html">Lecture 2: Basics of Graphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2--Isomorphism &amp; Paths</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week2/w2d1.html">Lecture 3: Isomorphism and Connectedness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week2/w2d2.html">Lecture 4: Paths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week2/w2d3.html">Lecture 5: Trails &amp; Walks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3--Subgraphs &amp; Graph Parameters</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week3/w3d1.html">Lecture 6: Subgraphs &amp; Colorings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week3/w3d2.html">Lecture 7: Pigeonhole Principle &amp; Its Applications</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 4--Connectivity</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week4/w4d1.html">Lecture 8: Introduction to Connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week4/w4d2.html">Lecture 9: More Connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week4/w4d3.html">Lecture 10: Trees, Forests, &amp; Connectivity</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 5--Trees</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week5/w5d1.html">Lecture 11: More on Trees</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 6--Bipartiteness &amp; Menger's Theorem</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week6/w6d1.html">Lecture 12: Bipartite Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week6/w6d2.html">Lecture 13: Menger’s Theorem &amp; Proof Technique</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week6/w6d3.html">Lecture 14: Menger’s Theorem &amp; Proof</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 7--Introduction to Graph Algorithms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week7/w7d1.html">Lecture 15: Algorithmic Thinking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week7/w7d2.html">Lecture 16: Kruskal’s Algorithm</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 8--Breadth-First &amp; Depth-First Search</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week8/w8d1.html">Lecture 15: Kruskal’s &amp; Breadth-First Search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week8/w8d2.html">Lecture 16: Breadth-First Search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week8/w8d3.html">Lecture 17: Depth-First Search</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 9--Dijkstra's</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week9/w9d1.html">Lecture 18: Introduction to Dijkstra’s Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week9/w9d2.html">Lecture 19: Dijkstra’s Algorithm Works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week9/w9d3.html">Lecture 20: Dijkstra’s Algorithm Works (continued)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 10--Network Flows</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week10/w10d1.html">Lecture 21: Network Flows</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 11--Linear Algebra Review</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="w11d1.html">Lecture 22: Linear Algebra Review</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 23: Linear Algebra Review (continued)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="w11d3.html">Lecture 24: Higher Matrix Theory &amp; Adjacency Matrix Intro</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 12--Spectral Graph Theory (Adjacency)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week12/w12d1.html">Lecture 25: Walks &amp; Eigenvalues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week12/w12d2.html">Lecture 25: Structure &amp; Eigenvector</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/content/week11/w11d2.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lecture 23: Linear Algebra Review (continued)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matrix-operation-review">Matrix Operation Review</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eigenvalues">Eigenvalues</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-23-linear-algebra-review-continued">
+<h1>Lecture 23: Linear Algebra Review (continued)<a class="headerlink" href="#lecture-23-linear-algebra-review-continued" title="Link to this heading">#</a></h1>
+<section id="warmup">
+<h2>Warmup<a class="headerlink" href="#warmup" title="Link to this heading">#</a></h2>
+<div class="proof question admonition" id="question-0">
+<p class="admonition-title"><span class="caption-number">Question 43 </span></p>
+<section class="question-content" id="proof-content">
+<p>Multiply <span class="math notranslate nohighlight">\(A=\begin{bmatrix}
+1&amp;2\\
+3&amp;4\end{bmatrix}\)</span> and <span class="math notranslate nohighlight">\(B=\begin{bmatrix}
+4&amp;3\\
+2&amp;1\end{bmatrix}\)</span> to obtain <span class="math notranslate nohighlight">\(AB\)</span>.</p>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><span class="math notranslate nohighlight">\(AB= \begin{bmatrix}
+1&amp;2\\
+3&amp;4\end{bmatrix}\begin{bmatrix}
+4&amp;3\\
+2&amp;1\end{bmatrix}= \begin{bmatrix}
+1(4)+2(2)&amp;1(3)+2(1)\\
+3(4)+4(4)&amp;3(3)+4(1)\end{bmatrix}= \begin{bmatrix}
+8&amp;5\\
+20&amp;13\end{bmatrix}\)</span></p>
+</div>
+</details><div class="proof question admonition" id="question-1">
+<p class="admonition-title"><span class="caption-number">Question 44 </span></p>
+<section class="question-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>What is <span class="math notranslate nohighlight">\(2+\begin{bmatrix}1\\ 2 \end{bmatrix}\)</span>?</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(\begin{bmatrix} 2\\ 1 \end{bmatrix}+\begin{bmatrix} 1\\ 2\\ 3\end{bmatrix}\)</span>?</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(\begin{bmatrix} 1&amp;2&amp;3\\
+4&amp;5&amp;6\end{bmatrix}\begin{bmatrix} 1\\ 2\end{bmatrix}\)</span>?</p></li>
+</ol>
+</section>
+</div><p>Well, for question 1, this makes no sense! We have a vector with two entries and a scalar to add. Remember that matrix addition works entrywise.</p>
+<p>Likewise, for question 2, this makes no sense! We have a vector with two entries and a vector with three entries. Matrix addition works entrywise. There are too many entries in the second vector to pair up with the smaller vector.</p>
+<p>Lastly, question 3 also makes no sense! Matrix multiplication works by taking a row of the first matrix and multiplying a column of the second matrix. If we cannot pair up the entries, we cannot do this! There are 3 columns in the first matrix while the vector only has 2 entries. This is impossible.</p>
+</section>
+<section id="matrix-operation-review">
+<h2>Matrix Operation Review<a class="headerlink" href="#matrix-operation-review" title="Link to this heading">#</a></h2>
+<p>Remember to add two matrices together, they must be the same size!</p>
+<div class="proof definition admonition" id="definition-2">
+<p class="admonition-title"><span class="caption-number">Definition 54 </span> (Matrix Addition)</p>
+<section class="definition-content" id="proof-content">
+<p>Consider two matrices</p>
+<p><span class="math notranslate nohighlight">\(A=\begin{bmatrix} a_{11}&amp; a_{12}&amp; \cdots &amp; a_{1n}\\
+a_{21}&amp; a_{22}&amp;\cdots &amp;a_{2n}\\
+\vdots &amp;\vdots &amp;\ddots &amp;\vdots\\
+a_{m1}&amp;a_{m2}&amp;\cdots &amp;a_{mn}\end{bmatrix}\)</span> and <span class="math notranslate nohighlight">\(B=\begin{bmatrix} b_{11}&amp; b_{12}&amp; \cdots &amp; b_{1n}\\
+b_{21}&amp; b_{22}&amp;\cdots &amp;b_{2n}\\
+\vdots &amp;\vdots &amp;\ddots &amp;\vdots\\
+b_{m1}&amp;b_{m2}&amp;\cdots &amp;b_{mn}\end{bmatrix}\)</span></p>
+<p>Let <span class="math notranslate nohighlight">\(A+B=C\)</span>. Then, the entry of <span class="math notranslate nohighlight">\(C\)</span> in the <span class="math notranslate nohighlight">\(i\)</span>-th row and <span class="math notranslate nohighlight">\(j\)</span>-th column is <span class="math notranslate nohighlight">\(c_{ij}=a_{ij}+b_{ij}\)</span>.</p>
+</section>
+</div><p>Remember multiplying a matrix by a scalar is done by multiplying each entry by that scalar!</p>
+<div class="proof definition admonition" id="definition-3">
+<p class="admonition-title"><span class="caption-number">Definition 55 </span> (Scalar Multiplication)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(A=\begin{bmatrix} a_{11}&amp; a_{12}&amp; \cdots &amp; a_{1n}\\
+a_{21}&amp; a_{22}&amp;\cdots &amp;a_{2n}\\
+\vdots &amp;\vdots &amp;\ddots &amp;\vdots\\
+a_{m1}&amp;a_{m2}&amp;\cdots &amp;a_{mn}\end{bmatrix}\)</span> and <span class="math notranslate nohighlight">\(\lambda\)</span> be some scalar.</p>
+<p>Then, <span class="math notranslate nohighlight">\(\lambda A=\begin{bmatrix} \lambda a_{11}&amp; \lambda a_{12}&amp; \cdots &amp; \lambda a_{1n}\\
+\lambda a_{21}&amp; \lambda a_{22}&amp;\cdots &amp;\lambda a_{2n}\\
+\vdots &amp;\vdots &amp;\ddots &amp;\vdots\\
+\lambda a_{m1}&amp;\lambda a_{m2}&amp;\cdots &amp;\lambda a_{mn}\end{bmatrix}\)</span></p>
+</section>
+</div><div class="proof question admonition" id="question-4">
+<p class="admonition-title"><span class="caption-number">Question 45 </span></p>
+<section class="question-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(A=\begin{bmatrix}
+1&amp;4&amp;7\\
+2&amp;5&amp;8\\
+3&amp;6&amp;9\end{bmatrix}\)</span> and <span class="math notranslate nohighlight">\(B=\begin{bmatrix}
+9&amp;6&amp;3\\
+8&amp;5&amp;2\\
+7&amp;4&amp;1\end{bmatrix}\)</span>. Calculate <span class="math notranslate nohighlight">\(A+B\)</span>.</p>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="math notranslate nohighlight">
+\[\begin{split}
+A+B&amp;=\begin{bmatrix}
+1&amp;4&amp;7\\
+2&amp;5&amp;8\\
+3&amp;6&amp;9\end{bmatrix}+\begin{bmatrix}
+9&amp;6&amp;3\\
+8&amp;5&amp;2\\
+7&amp;4&amp;1\end{bmatrix}\\
+&amp;=\begin{bmatrix}
+1+9&amp;4+6&amp;7+3\\
+2+8&amp;5+5&amp;8+2\\
+3+7&amp;6+4&amp;9+1\end{bmatrix}\\
+&amp;=\begin{bmatrix}
+10&amp;10&amp;10\\
+10&amp;10&amp;10\\
+10&amp;10&amp;10\end{bmatrix}
+\end{split}\]</div>
+<p class="sd-card-text">Again, remember that scalar multiplication works by multiplying each entry of the matrix by a scalar. So, this matrix could also be rewritten in lots of ways:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}
+10&amp;10&amp;10\\
+10&amp;10&amp;10\\
+10&amp;10&amp;10\end{bmatrix}=10\begin{bmatrix}
+1&amp;1&amp;1\\
+1&amp;1&amp;1\\
+1&amp;1&amp;1\end{bmatrix}=2\begin{bmatrix}
+5&amp;5&amp;5\\
+5&amp;5&amp;5\\
+5&amp;5&amp;5\end{bmatrix}
+\end{split}\]</div>
+</div>
+</details><p>Remember matrix multiplication requires the first matrix to have as many columns as the second matrix has rows!</p>
+<div class="proof definition admonition" id="definition-5">
+<p class="admonition-title"><span class="caption-number">Definition 56 </span> (Matrix Multiplication)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(A=\begin{bmatrix} a_{11}&amp; a_{12}&amp; \cdots &amp; a_{1n}\\
+a_{21}&amp; a_{22}&amp;\cdots &amp;a_{2n}\\
+\vdots &amp;\vdots &amp;\ddots &amp;\vdots\\
+a_{m1}&amp;a_{m2}&amp;\cdots &amp;a_{mn}\end{bmatrix}\)</span> be an <span class="math notranslate nohighlight">\(m\times n\)</span> matrix and <span class="math notranslate nohighlight">\(B=\begin{bmatrix} b_{11}&amp; b_{12}&amp; \cdots &amp; b_{1p}\\
+b_{21}&amp; b_{22}&amp;\cdots &amp;b_{2p}\\
+\vdots &amp;\vdots &amp;\ddots &amp;\vdots\\
+b_{n1}&amp;b_{n2}&amp;\cdots &amp;b_{np}\end{bmatrix}\)</span> be an <span class="math notranslate nohighlight">\(n\times p\)</span> matrix where <span class="math notranslate nohighlight">\(AB=C\)</span>. Then, the entry of <span class="math notranslate nohighlight">\(C\)</span> in the <span class="math notranslate nohighlight">\(i\)</span>-th row and <span class="math notranslate nohighlight">\(j\)</span>-th column is <span class="math notranslate nohighlight">\(c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots +a_{in}b_{nj}=\sum\limits_{k=1}^n a_{ik}b_{kj}\)</span>.</p>
+</section>
+</div><div class="proof question admonition" id="question-6">
+<p class="admonition-title"><span class="caption-number">Question 46 </span></p>
+<section class="question-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(A=\begin{bmatrix} 0&amp;1\\ 1&amp;0\end{bmatrix}\)</span> and <span class="math notranslate nohighlight">\(B=\begin{bmatrix} 1&amp;1\\ 1&amp;-1\end{bmatrix}\)</span>. Calculate <span class="math notranslate nohighlight">\(AB\)</span> and <span class="math notranslate nohighlight">\(BA\)</span>.</p>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="math notranslate nohighlight">
+\[\begin{split} 
+AB&amp;=\begin{bmatrix} 0&amp;1\\ 1&amp;0\end{bmatrix}\begin{bmatrix} 1&amp;1\\ 1&amp;-1\end{bmatrix}\\
+&amp;=\begin{bmatrix} 1&amp;-1\\ 1&amp;1\end{bmatrix}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+AB&amp;=\begin{bmatrix} 0&amp;1\\ 1&amp;0\end{bmatrix}\begin{bmatrix} 1&amp;1\\ 1&amp;-1\end{bmatrix}\\
+&amp;=\begin{bmatrix} 1&amp;1\\ -1&amp;1\end{bmatrix}
+\end{split}\]</div>
+<p class="sd-card-text">Do you know what the relationship between <span class="math notranslate nohighlight">\(\begin{bmatrix} 1&amp;-1\\ 1&amp;1\end{bmatrix}\)</span> and <span class="math notranslate nohighlight">\(\begin{bmatrix} 1&amp;1\\ -1&amp;1\end{bmatrix}\)</span> is called?</p>
+</div>
+</details><div class="proof definition admonition" id="definition-7">
+<p class="admonition-title"><span class="caption-number">Definition 57 </span> (Transpose)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(A=\begin{bmatrix} a_{11}&amp; a_{12}&amp; \cdots &amp; a_{1n}\\
+a_{21}&amp; a_{22}&amp;\cdots &amp;a_{2n}\\
+\vdots &amp;\vdots &amp;\ddots &amp;\vdots\\
+a_{m1}&amp;a_{m2}&amp;\cdots &amp;a_{mn}\end{bmatrix}\)</span> be an <span class="math notranslate nohighlight">\(m\times n\)</span> matrix. Then, the <u>transpose of <span class="math notranslate nohighlight">\(A\)</span></u> denoted <span class="math notranslate nohighlight">\(A^T\)</span> is the <span class="math notranslate nohighlight">\(n\times m\)</span> matrix <span class="math notranslate nohighlight">\(A^T=\begin{bmatrix} a_{11}&amp; a_{21}&amp; \cdots &amp; a_{m1}\\
+a_{12}&amp; a_{22}&amp;\cdots &amp;a_{m2}\\
+\vdots &amp;\vdots &amp;\ddots &amp;\vdots\\
+a_{1n}&amp;a_{2n}&amp;\cdots &amp;a_{nm}\end{bmatrix}\)</span>.</p>
+<p>In short, the entry <span class="math notranslate nohighlight">\(a_{ij}\)</span> of <span class="math notranslate nohighlight">\(A\)</span> is in the <span class="math notranslate nohighlight">\(j\)</span>-th row and <span class="math notranslate nohighlight">\(i\)</span>-th column of <span class="math notranslate nohighlight">\(A^T\)</span>.</p>
+</section>
+</div><p>For the two matrices we just calculated, note that <span class="math notranslate nohighlight">\(AB=\begin{bmatrix} 1&amp;-1\\ 1&amp;1\end{bmatrix}\)</span> and <span class="math notranslate nohighlight">\(BA=\begin{bmatrix} 1&amp;1\\ -1&amp;1\end{bmatrix}\)</span>. And, <span class="math notranslate nohighlight">\(\begin{bmatrix} 1&amp;-1\\ 1&amp;1\end{bmatrix}^T= \begin{bmatrix} 1&amp;1\\ -1&amp;1\end{bmatrix}\)</span>.</p>
+<div class="proof definition admonition" id="definition-8">
+<p class="admonition-title"><span class="caption-number">Definition 58 </span> (Symmetric Matrix)</p>
+<section class="definition-content" id="proof-content">
+<p>A matrix <span class="math notranslate nohighlight">\(A\)</span> is said to be <u>symmetric</u> if <span class="math notranslate nohighlight">\(A=A^T\)</span>.</p>
+</section>
+</div><p>Lots of matrices we will deal with are symmetric. This type of matrix has nice properties that we will utilize.</p>
+<div class="proof question admonition" id="question-9">
+<p class="admonition-title"><span class="caption-number">Question 47 </span></p>
+<section class="question-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Is the matrix <span class="math notranslate nohighlight">\(\begin{bmatrix} 0&amp;1\\ 1&amp;0\end{bmatrix}\)</span> symmetric?</p></li>
+<li><p>What are the eigenvalues?</p></li>
+</ol>
+</section>
+</div></section>
+<section id="eigenvalues">
+<h2>Eigenvalues<a class="headerlink" href="#eigenvalues" title="Link to this heading">#</a></h2>
+<div class="proof definition admonition" id="definition-10">
+<p class="admonition-title"><span class="caption-number">Definition 59 </span> (Eigenvalues &amp; Eigenvectors)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(A\)</span> be a matrix and <span class="math notranslate nohighlight">\(\vec{x}\)</span> be some nonzero vector. If <span class="math notranslate nohighlight">\(A\vec{x}=\lambda \vec{x}\)</span> for some scalar <span class="math notranslate nohighlight">\(\lambda\)</span>, then we call <span class="math notranslate nohighlight">\(\lambda\)</span> an <u>eigenvalue</u> of <span class="math notranslate nohighlight">\(A\)</span> with corresponding <u>eigenvector</u> <span class="math notranslate nohighlight">\(\vec{x}\)</span>.</p>
+</section>
+</div><p>Consider applying the matrix <span class="math notranslate nohighlight">\(\begin{bmatrix} 0&amp;1\\ 1&amp;0\end{bmatrix}\)</span> to vectors <span class="math notranslate nohighlight">\(\begin{bmatrix} 1\\ 1\end{bmatrix}\)</span> and <span class="math notranslate nohighlight">\(\begin{bmatrix} 1\\ -1\end{bmatrix}\)</span> (we actually did this before but we combined the two vectors into a matrix!).</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix} 0&amp;1\\ 1&amp;0\end{bmatrix}\begin{bmatrix} 1\\ 1\end{bmatrix}&amp;= \begin{bmatrix} 1\\ 1\end{bmatrix} = 1\cdot \begin{bmatrix} 1\\ 1\end{bmatrix}\\
+\begin{bmatrix} 0&amp;1\\ 1&amp;0\end{bmatrix}\begin{bmatrix} 1\\ -1\end{bmatrix}&amp;= \begin{bmatrix} -1\\ 1\end{bmatrix} = -1\cdot \begin{bmatrix} 1\\ -1\end{bmatrix}
+\end{split}\]</div>
+<p>Notice that we end up with scalar multiples of the vectors after applying the matrix to them. That is, <span class="math notranslate nohighlight">\(\vec{x}=\begin{bmatrix} 1\\ 1\end{bmatrix}\)</span> is an eigenvector of this matrix corresponding to <span class="math notranslate nohighlight">\(\lambda_1=1\)</span> and <span class="math notranslate nohighlight">\(\vec{y}=\begin{bmatrix} -1\\ 1\end{bmatrix}\)</span> is an eigenvector corresponding to <span class="math notranslate nohighlight">\(\lambda_2 = -1\)</span>.</p>
+<p>To actually find eigenvectors and eigenvalues, you may have learned a clever way to find them. Notice that if we have an eigenvector we can say:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+&amp;A\vec{x}=\lambda\vec{x}\\
+\to &amp;A\vec{x}-\lambda \vec{x}=\vec{0}\\
+\to &amp;(A-\lambda \mathbb{I})\vec{x}=\vec{0}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbb{I}=\begin{bmatrix} 1&amp; 0&amp; \cdots &amp; 0\\
+0&amp; 1&amp;\cdots &amp;0\\
+\vdots &amp;\vdots &amp;\ddots &amp;\vdots\\
+0&amp;0&amp;\cdots &amp;1\end{bmatrix}\)</span> is the matrix with ones along the diagonal and zeroes elsewhere (called the “identity matrix”). This leads to a fundamental theorem from linear algebra that you were taught:</p>
+<div class="proof theorem admonition" id="theorem-11">
+<p class="admonition-title"><span class="caption-number">Theorem 33 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(A\)</span> be an <span class="math notranslate nohighlight">\(n\times n\)</span> matrix and <span class="math notranslate nohighlight">\(\mathbb{I}\)</span> be the <span class="math notranslate nohighlight">\(n\times n\)</span> identity matrix. Then, <span class="math notranslate nohighlight">\(\lambda\)</span> is an eigenvalue of <span class="math notranslate nohighlight">\(A\)</span> if and only if <span class="math notranslate nohighlight">\(\det(A-\lambda\mathbb{I})=0\)</span></p>
+</section>
+</div><p>If we wanted to compute the eigenvalues of <span class="math notranslate nohighlight">\(A=\begin{bmatrix} 0&amp;1\\ 1&amp;0\end{bmatrix}\)</span>, we could find this theorem very useful:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+&amp;\det \left(\begin{bmatrix} 0&amp;1\\ 1&amp;0\end{bmatrix}-\lambda\begin{bmatrix} 1&amp;0\\ 0&amp;1\end{bmatrix}\right)=0\\
+\to &amp;\det\left(\begin{bmatrix} -\lambda&amp;1\\ 1&amp;-\lambda\end{bmatrix}\right)=0\\
+\to &amp;(-\lambda)(-\lambda)-(1)(1)=0\\
+\to &amp;\lambda^2-1=0\\
+\to &amp;(\lambda+1)(\lambda-1)=0
+\end{split}\]</div>
+<p>This occurs when <span class="math notranslate nohighlight">\(\lambda=1\)</span> and <span class="math notranslate nohighlight">\(\lambda=-1\)</span>, so we know the eigenvalues of this matrix are <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(-1\)</span>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content\week11"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="w11d1.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 22: Linear Algebra Review</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="w11d3.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lecture 24: Higher Matrix Theory &amp; Adjacency Matrix Intro</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matrix-operation-review">Matrix Operation Review</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eigenvalues">Eigenvalues</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Garrett Kepler
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
