@@ -67,6 +67,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Lecture 23: Linear Algebra Review (continued)" href="w11d2.html" />
     <link rel="prev" title="Lecture 21: Network Flows" href="../week10/w10d1.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -271,6 +272,13 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 11--Linear Algebra Review</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 22: Linear Algebra Review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="w11d2.html">Lecture 23: Linear Algebra Review (continued)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="w11d3.html">Lecture 24: Higher Matrix Theory &amp; Adjacency Matrix Intro</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 12--Spectral Graph Theory (Adjacency)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week12/w12d1.html">Lecture 25: Walks &amp; Eigenvalues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week12/w12d2.html">Lecture 25: Structure &amp; Eigenvector</a></li>
 </ul>
 
     </div>
@@ -435,6 +443,27 @@
 <h1>Lecture 22: Linear Algebra Review<a class="headerlink" href="#lecture-22-linear-algebra-review" title="Link to this heading">#</a></h1>
 <section id="introduction-to-spectral-graph-theory">
 <h2>Introduction to Spectral Graph Theory<a class="headerlink" href="#introduction-to-spectral-graph-theory" title="Link to this heading">#</a></h2>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/1.png"><img alt="../../_images/1.png" class="align-center" src="../../_images/1.png" style="height: 240px;" />
+</a>
+<br>
+<br>
+<p>So-called “spectral graph theory” relates linear algebra objects to graph theory objects in order to learn something about both. Its origins can be found in a physicist named Erich Hückel’s work studying the structures of molecules. He devised a way to calculate energy information from the structure of the molecules themselves. The way he did it was by associating a <it>matrix</it> to the structure of the molecule:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/2.png"><img alt="../../_images/2.png" class="align-center" src="../../_images/2.png" style="height: 240px;" />
+</a>
+<br>
+<br>
+<p>Garrett has no idea if this molecule could exist in reality because he’s bad at chemistry, but the idea is profound. What Hückel did is take a structural problem, turn it into an algebra problem, and learn something. This is the idea of spectral graph theory.</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/3.png"><img alt="../../_images/3.png" class="align-center" src="../../_images/3.png" style="height: 240px;" />
+</a>
+<br>
+<br>
+<p>What we will study the next few lectures is the topic of spectral graph theory. Of course, there will be lots of linear algebra. So, let’s review the linear algebra you will need.</p>
 </section>
 <section id="warmup">
 <h2>Warmup<a class="headerlink" href="#warmup" title="Link to this heading">#</a></h2>
@@ -502,7 +531,20 @@ a_{21}(x_1)+a_{22}(x_2)\end{bmatrix}
 </details></section>
 <section id="eigenvalues-eigenvectors">
 <h2>Eigenvalues &amp; Eigenvectors<a class="headerlink" href="#eigenvalues-eigenvectors" title="Link to this heading">#</a></h2>
-<p>Consider multiplying a vector by a matrix: <span class="math notranslate nohighlight">\(A\vec{x}\)</span>. We really care about a scenario when this multiplication reduces nicely: <span class="math notranslate nohighlight">\(A\vec{x}=\lambda \vec{x}\)</span> where <span class="math notranslate nohighlight">\(\lambda\)</span> is some scalar. What is really happening is that <span class="math notranslate nohighlight">\(A\)</span> is transforming <span class="math notranslate nohighlight">\(\vec{x}\)</span>. But, we can summarize this transformation using a single number: <span class="math notranslate nohighlight">\(\lambda\)</span>.</p>
+<p>Consider multiplying a vector by a matrix: <span class="math notranslate nohighlight">\(A\vec{x}\)</span>. This transforms the vector <span class="math notranslate nohighlight">\(\vec{x}\)</span>. This can happen in all sorts of ways:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/4.png"><img alt="../../_images/4.png" class="align-center" src="../../_images/4.png" style="height: 240px;" />
+</a>
+<br>
+<br>
+<p>But, we really care about a scenario when this transformation reduces nicely: <span class="math notranslate nohighlight">\(A\vec{x}=\lambda \vec{x}\)</span> where <span class="math notranslate nohighlight">\(\lambda\)</span> is some scalar. That is we can summarize the transformation <span class="math notranslate nohighlight">\(A\)</span> applies to <span class="math notranslate nohighlight">\(\vec{x}\)</span> using a single number: <span class="math notranslate nohighlight">\(\lambda\)</span>. What this means geometrically is <span class="math notranslate nohighlight">\(\vec{x}\)</span> lies along the same “line” from which it came (“lines” are weird in any dimension except two).</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/5.png"><img alt="../../_images/5.png" class="align-center" src="../../_images/5.png" style="height: 240px;" />
+</a>
+<br>
+<br>
 <div class="proof definition admonition" id="definition-1">
 <p class="admonition-title"><span class="caption-number">Definition 53 </span> (Eigenvalues &amp; Eigenvectors)</p>
 <section class="definition-content" id="proof-content">
@@ -549,6 +591,15 @@ a_{21}(x_1)+a_{22}(x_2)\end{bmatrix}
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Lecture 21: Network Flows</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="w11d2.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lecture 23: Linear Algebra Review (continued)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
