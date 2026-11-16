@@ -45,3 +45,7 @@ parts:
   - caption: Week 10--Network Flows
     chapters:
     - file: content/week10/w10d1.md
+  - caption: Week 11--Linear Algebra Review
+    chapters:
+    - file: content/week11/w11d1.md
+    - file: content/week11/w11d2.md
