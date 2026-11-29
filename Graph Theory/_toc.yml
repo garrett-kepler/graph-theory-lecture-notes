@@ -57,3 +57,5 @@ parts:
   - caption: Week 13--Spectral Graph Theory (Laplacian) & Random Graphs
     chapters:
     - file: content/week13/w13d1.md
+    - file: content/week13/w13d2.md
+    - file: content/week13/w13d3.md

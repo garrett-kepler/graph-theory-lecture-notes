@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Lecture 26: Laplacian Matrix &#8212; Math 453 Lecture Notes</title>
+    <title>Lecture 27: Laplacian Matrix &#8212; Math 453 Lecture Notes</title>
   
   
   
@@ -67,7 +67,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="prev" title="Lecture 25: Structure &amp; Eigenvector" href="../week12/w12d2.html" />
+    <link rel="next" title="Lecture 28: Laplacian Properties &amp; Fiedler" href="w13d2.html" />
+    <link rel="prev" title="Lecture 26: Structure &amp; Eigenvector" href="../week12/w12d2.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -277,11 +278,13 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 12--Spectral Graph Theory (Adjacency)</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../week12/w12d1.html">Lecture 25: Walks &amp; Eigenvalues</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../week12/w12d2.html">Lecture 25: Structure &amp; Eigenvector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week12/w12d2.html">Lecture 26: Structure &amp; Eigenvector</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 13--Spectral Graph Theory (Laplacian) &amp; Random Graphs</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 26: Laplacian Matrix</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 27: Laplacian Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="w13d2.html">Lecture 28: Laplacian Properties &amp; Fiedler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="w13d3.html">Lecture 29</a></li>
 </ul>
 
     </div>
@@ -417,7 +420,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Lecture 26: Laplacian Matrix</h1>
+    <h1>Lecture 27: Laplacian Matrix</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -429,6 +432,7 @@
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivating-the-laplacian-definition">Motivating the Laplacian Definition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laplacian-properties">Laplacian Properties</a></li>
 </ul>
             </nav>
         </div>
@@ -440,8 +444,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="lecture-26-laplacian-matrix">
-<h1>Lecture 26: Laplacian Matrix<a class="headerlink" href="#lecture-26-laplacian-matrix" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-27-laplacian-matrix">
+<h1>Lecture 27: Laplacian Matrix<a class="headerlink" href="#lecture-27-laplacian-matrix" title="Link to this heading">#</a></h1>
 <section id="warmup">
 <h2>Warmup<a class="headerlink" href="#warmup" title="Link to this heading">#</a></h2>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
@@ -477,17 +481,128 @@ d_G(i) &amp;\text{if }i=j\\
 [L\vec{x}]_i&amp;=[(D-A)\vec{x}]_i\\
 &amp;=[D\vec{x}-A\vec{x}]_i\\
 \end{split}\]</div>
-<p>We already know how the adjacency matrix <span class="math notranslate nohighlight">\(A\)</span> acts on vectors.</p>
+<p>We already know how the adjacency matrix <span class="math notranslate nohighlight">\(A\)</span> acts on vectors. Each entry of <span class="math notranslate nohighlight">\(A\vec{x}\)</span> is a summation of neighbor’s values <span class="math notranslate nohighlight">\([A\vec{x}]_i=\sum\limits_{\{i,j\}\in E} x_j\)</span>. Consider how the degree matrix <span class="math notranslate nohighlight">\(D\)</span> acts on vectors:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-[D\vec{x}]_i&amp;=\begin{bmatrix}
+D\vec{x}&amp;=\begin{bmatrix}
 d_G(1)  &amp; 0 &amp; 0 &amp; \cdots &amp; 0\\
 0 &amp; d_G(2) &amp; 0 &amp;\cdots &amp;0\\
 \vdots &amp; &amp; \ddots &amp;\vdots&amp;\vdots\\
 0 &amp; 0 &amp; \cdots &amp; 0 &amp; d_G(n)
+\end{bmatrix}\begin{bmatrix}
+x_1\\
+x_2\\
+\cdots \\
+x_n
+\end{bmatrix}\\
+&amp;= \begin{bmatrix}
+d_G(1)x_1\\
+d_G(2)x_2\\
+\vdots\\
+d_G(n)x_n
 \end{bmatrix}
 \end{split}\]</div>
+<p>such that <span class="math notranslate nohighlight">\([D\vec{x}]_i=d_G(i)x_i\)</span> for all <span class="math notranslate nohighlight">\(i=1,2,\dots, n\)</span>. So, we can know each <span class="math notranslate nohighlight">\([L\vec{x}]_i\)</span> easily:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+[L\vec{x}]_i&amp;= [(D-A)\vec{x}]_i\\
+&amp;= [D\vec{x}-A\vec{x}]_i\\
+&amp;= [D\vec{x}]_i-[A\vec{x}]_i\\
+&amp;= d_G(i)x_i-\sum\limits_{\{i,j\}\in E} x_j\\
+\end{split}\]</div>
+<p>We can also simplify further:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+[L\vec{x}]_i &amp;= d_G(i)x_i-\sum\limits_{\{i,j\}\in E} x_j\\
+&amp;= \sum\limits_{\{i,j\}\in E} x_i-\sum\limits_{\{i,j\}\in E} x_j\\
+&amp;= \sum\limits_{\{i,j\}\in E} x_i-x_j
+\end{split}\]</div>
+<p>This is exactly the operation we wanted from before!</p>
 </section>
+<section id="laplacian-properties">
+<h2>Laplacian Properties<a class="headerlink" href="#laplacian-properties" title="Link to this heading">#</a></h2>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Well, <span class="math notranslate nohighlight">\(L\)</span> has diagonal entries corresponding to the degrees of each vertex. That is, <span class="math notranslate nohighlight">\(L_{ii}=d_G(i)\)</span> for all <span class="math notranslate nohighlight">\(i=1,2,\dots, n\)</span>. So, the trace of <span class="math notranslate nohighlight">\(L\)</span> can be computed: tr<span class="math notranslate nohighlight">\((L)=\sum\limits_{i=1}^nL_{ii}=\sum\limits_{i=1}^nd_G(i)\)</span>. What is the sum of the degrees? Remember the Handshaking Lemma! <span class="math notranslate nohighlight">\(\sum\limits_{i=1}^nd_G(i)=2|E|\)</span>. What is the trace of a matrix equal to? The sum of its eigenvalues! This gives us the following theorem.</p>
+</div>
+</details><p>In contrast to the adjacency matrix where the sum of its eigenvalues is 0, we have an immediate relationship between the sum of the Laplacian eigenvalues and the number of edges:</p>
+<div class="proof theorem admonition" id="theorem-1">
+<p class="admonition-title"><span class="caption-number">Theorem 40 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>For a simple graph <span class="math notranslate nohighlight">\(G=(V,E)\)</span>, tr<span class="math notranslate nohighlight">\((L)=2|E|\)</span>. Moreover, for eigenvalues <span class="math notranslate nohighlight">\(\lambda_i\)</span> of <span class="math notranslate nohighlight">\(L\)</span>, <span class="math notranslate nohighlight">\(\sum\limits_{i=1}^n\lambda_i=2|E|\)</span>.</p>
+</section>
+</div><p>Consider again how <span class="math notranslate nohighlight">\(L\)</span> acts on vectors <span class="math notranslate nohighlight">\(\vec{x}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+L\vec{x}&amp;=\begin{bmatrix}
+\sum\limits_{\{1,j\}\in E} x_1-x_j\\
+\sum\limits_{\{2,j\}\in E} x_2-x_j\\
+\vdots\\ 
+\sum\limits_{\{n,j\}\in E} x_n-x_j\\
+\end{bmatrix}
+\end{split}\]</div>
+<p>What happens if <span class="math notranslate nohighlight">\(\vec{x}=\mathbb{1}\)</span> (the vector with all entries equal to one)?</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+L\mathbb{1}&amp;=\begin{bmatrix}
+\sum\limits_{\{1,j\}\in E} 1-1\\
+\sum\limits_{\{2,j\}\in E} 1-1\\
+\vdots\\ 
+\sum\limits_{\{n,j\}\in E} 1-1\\
+\end{bmatrix}\\
+&amp;=\begin{bmatrix}
+0\\
+0\\
+\vdots\\ 
+0\\
+\end{bmatrix}\\
+&amp;=0\begin{bmatrix}
+1\\
+1\\
+\vdots\\
+1
+\end{bmatrix}=0\cdot \mathbb{1}
+\end{split}\]</div>
+<p>That is, the Laplacian always has <span class="math notranslate nohighlight">\(\mathbb{1}\)</span> as an eigenvector corresponding to zero.</p>
+<div class="proof theorem admonition" id="theorem-2">
+<p class="admonition-title"><span class="caption-number">Theorem 41 </span></p>
+<section class="theorem-content" id="proof-content">
+<p><span class="math notranslate nohighlight">\(\mathbb{1}\)</span> is an eigenvector of <span class="math notranslate nohighlight">\(L\)</span> corresponding to zero.</p>
+</section>
+</div><p>Moreover, we have the following stronger result that we state without proof (but feel free to explore why this might be true).</p>
+<div class="proof theorem admonition" id="theorem-3">
+<p class="admonition-title"><span class="caption-number">Theorem 42 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(G\)</span> is connected, there is only one eigenvalue that is zero (and <span class="math notranslate nohighlight">\(\mathbb{1}\)</span> will be the corresponding eigenvector).</p>
+</section>
+</div><p>Let’s now do a fair bit of algebra to compute <span class="math notranslate nohighlight">\(\vec{x}^TL\vec{x}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vec{x}^TL\vec{x}&amp;= \vec{x}^T(D-A)\vec{x}\\
+&amp;= \vec{x}^TD\vec{x}-\vec{x}^TA\vec{x}\\
+&amp;= \sum_{i=1}^n x_i^2d_G(i) - \sum_{i=1}^nx_i\sum_{\{i,j\}\in E}x_j\\
+&amp;= \sum_{i=1}^n\left(x_i^2d_G(i) - \sum_{\{i,j\}\in E}x_ix_j\right)\\
+&amp;= \sum_{i=1}^n\left(\sum_{\{i,j\}\in E}x_i^2 - x_ix_j\right)
+\end{split}\]</div>
+<p>Note that for each edge <span class="math notranslate nohighlight">\(\{u,v\}\)</span> in the graph, the sum will contribute <span class="math notranslate nohighlight">\(x_u^2-x_ux_v\)</span> as well as <span class="math notranslate nohighlight">\(x_v^2-x_vx_u\)</span>. So, we can simplify this sum to the following:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vec{x}^TL\vec{x}&amp;= \sum_{i=1}^n\left(\sum_{\{i,j\}\in E}x_i^2 - x_ix_j\right)\\
+&amp;= \sum_{\{i,j\}\in E}x_i^2 - 2x_ix_j+x_j^2\\
+&amp;= \sum_{\{i,j\}\in E}(x_i-x_j)^2
+\end{split}\]</div>
+<p>This gives us a nice way to relate the action of <span class="math notranslate nohighlight">\(L\)</span> on vectors <span class="math notranslate nohighlight">\(\vec{x}\)</span> using <it>edges</it> in the graph!</p>
+<div class="proof theorem admonition" id="theorem-4">
+<p class="admonition-title"><span class="caption-number">Theorem 43 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>Let a simple graph <span class="math notranslate nohighlight">\(G=(V,E)\)</span> have Laplacian <span class="math notranslate nohighlight">\(L\)</span>. Then for vectors <span class="math notranslate nohighlight">\(\vec{x}\)</span>,</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\([L\vec{x}]_i=\sum\limits_{\{i,j\}\in E} x_i-x_j\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\vec{x}^TL\vec{x}=\sum\limits_{\{i,j\}\in E}(x_i-x_j)^2\)</span></p></li>
+</ol>
+</section>
+</div></section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -526,8 +641,17 @@ d_G(1)  &amp; 0 &amp; 0 &amp; \cdots &amp; 0\\
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Lecture 25: Structure &amp; Eigenvector</p>
+        <p class="prev-next-title">Lecture 26: Structure &amp; Eigenvector</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="w13d2.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lecture 28: Laplacian Properties &amp; Fiedler</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
@@ -549,6 +673,7 @@ d_G(1)  &amp; 0 &amp; 0 &amp; \cdots &amp; 0\\
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivating-the-laplacian-definition">Motivating the Laplacian Definition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laplacian-properties">Laplacian Properties</a></li>
 </ul>
   </nav></div>
 
