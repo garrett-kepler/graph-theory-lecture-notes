@@ -27,8 +27,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
@@ -40,10 +40,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
     <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
@@ -64,7 +64,6 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'content/week13/w13d1';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Lecture 28: Laplacian Properties &amp; Fiedler" href="w13d2.html" />
@@ -72,26 +71,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../../_static/searchtools.js"></script>
-    <script src="../../_static/language_data.js"></script>
-    <script src="../../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-  
-  
-  
+
   
   <dialog id="pst-search-dialog">
     
@@ -117,51 +110,7 @@
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -284,7 +233,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 27: Laplacian Matrix</a></li>
 <li class="toctree-l1"><a class="reference internal" href="w13d2.html">Lecture 28: Laplacian Properties &amp; Fiedler</a></li>
-<li class="toctree-l1"><a class="reference internal" href="w13d3.html">Lecture 29</a></li>
+<li class="toctree-l1"><a class="reference internal" href="w13d3.html">Lecture 29: Random Graphs</a></li>
 </ul>
 
     </div>
@@ -429,7 +378,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivating-the-laplacian-definition">Motivating the Laplacian Definition</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laplacian-properties">Laplacian Properties</a></li>
@@ -448,20 +397,65 @@
 <h1>Lecture 27: Laplacian Matrix<a class="headerlink" href="#lecture-27-laplacian-matrix" title="Link to this heading">#</a></h1>
 <section id="warmup">
 <h2>Warmup<a class="headerlink" href="#warmup" title="Link to this heading">#</a></h2>
-<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<div class="proof question admonition" id="question-0">
+<p class="admonition-title"><span class="caption-number">Question 57 </span></p>
+<section class="question-content" id="proof-content">
+<p>Draw a graph on 6 vertices such that the all ones vector <span class="math notranslate nohighlight">\(\mathbb{1}\)</span> is an eigenvector of the adjacency matrix corresponding to eigenvalue <span class="math notranslate nohighlight">\(\lambda = 4\)</span>.</p>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">There are lot’s of graphs you could draw. One favorite graph of class of mine is the Johnson Graphs. Here is a specific Johnson graph, <span class="math notranslate nohighlight">\(J(2,4)\)</span>:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.1.png"><img alt="../../_images/w13.1.png" class="align-center" src="../../_images/w13.1.png" style="height: 240px;" />
+</a>
+<br>
+<br>
 <p class="sd-card-text">Notice that each vertex has degree 4. This means that the graph is <span class="math notranslate nohighlight">\(4\)</span>-regular such that its adjacency matrix has <span class="math notranslate nohighlight">\(\mathbb{1}\)</span> as an eigenvector corresponding to <span class="math notranslate nohighlight">\(4\)</span>.</p>
 </div>
 </details></section>
 <section id="motivating-the-laplacian-definition">
 <h2>Motivating the Laplacian Definition<a class="headerlink" href="#motivating-the-laplacian-definition" title="Link to this heading">#</a></h2>
-<p>Recall the intuition of what the adjacency matrix is doing on a graph:</p>
-<p>What is essentially happening is we are “adding over the edges”. But, that’s not the only operation we can do!</p>
-<p>Consider comparing the vector assignments for the vertices:</p>
+<p>Recall the intuition of what the adjacency matrix is doing on a graph. Let <span class="math notranslate nohighlight">\(G\)</span> be the following graph:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.2.png"><img alt="../../_images/w13.2.png" class="align-center" src="../../_images/w13.2.png" style="height: 100px;" />
+</a>
+<br>
+<br>
+<p>with adjacency matrix <span class="math notranslate nohighlight">\(A\)</span>. Consider <span class="math notranslate nohighlight">\(A\vec{x}=A\begin{bmatrix}x_1\\ x_2\\ x_3 \end{bmatrix}\)</span>. Thinking of <span class="math notranslate nohighlight">\(\vec{x}\)</span> as assigning vertices values:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.3.png"><img alt="../../_images/w13.3.png" class="align-center" src="../../_images/w13.3.png" style="height: 120px;" />
+</a>
+<br>
+<br>
+<p>Remember that the <span class="math notranslate nohighlight">\(i\)</span>-th entry of <span class="math notranslate nohighlight">\(A\vec{x}\)</span> is the sum of vertex <span class="math notranslate nohighlight">\(i\)</span>’s neighboring values: <span class="math notranslate nohighlight">\([A\vec{x}]_i=\sum\limits_{\{i,j\}\in E}x_j\)</span>. Thinking of this operation on the graph:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.4.png"><img alt="../../_images/w13.4.png" class="align-center" src="../../_images/w13.4.png" style="height: 300px;" />
+</a>
+<br>
+<br>
+<p>What is essentially happening when doing <span class="math notranslate nohighlight">\(A\vec{x}\)</span> is we are “adding over the edges”:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+A\vec{x}=\begin{bmatrix}
+0&amp;1&amp;0\\
+1&amp;0&amp;1\\
+0&amp;1&amp;0
+\end{bmatrix}\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix}=\begin{bmatrix}x_2\\ x_1+x_3\\ x_2\end{bmatrix}
+\end{split}\]</div>
+<p>But, that’s not the only operation we can do! Consider comparing the vector assignments for the vertices:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.5.png"><img alt="../../_images/w13.5.png" class="align-center" src="../../_images/w13.5.png" style="height: 300px;" />
+</a>
+<br>
+<br>
 <p>This is exactly what the <it>Laplacian matrix</it> does!</p>
-<div class="proof definition admonition" id="definition-0">
+<div class="proof definition admonition" id="definition-1">
 <p class="admonition-title"><span class="caption-number">Definition 64 </span> (Laplacian Matrix)</p>
 <section class="definition-content" id="proof-content">
 <p>Let <span class="math notranslate nohighlight">\(G=(V,E)\)</span> be a simple graph on <span class="math notranslate nohighlight">\(n\)</span> vertices. The <u>Laplacian matrix</u> corresponding to <span class="math notranslate nohighlight">\(G\)</span> has entries</p>
@@ -475,24 +469,50 @@ d_G(i) &amp;\text{if }i=j\\
 \end{split}\]</div>
 <p>If we define the <u>degree matrix</u> to have entries <span class="math notranslate nohighlight">\(D_{ii}=d_G(i)\)</span> and zeroes everywhere else, then <span class="math notranslate nohighlight">\(L=D-A\)</span>.</p>
 </section>
-</div><p>Consider <span class="math notranslate nohighlight">\(L\vec{x}\)</span>.</p>
+</div><p>For example, consider the following graph:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.2.png"><img alt="../../_images/w13.2.png" class="align-center" src="../../_images/w13.2.png" style="height: 120px;" />
+</a>
+<br>
+<br>
+<p>The degrees of <span class="math notranslate nohighlight">\(1, 2,\)</span> and <span class="math notranslate nohighlight">\(3\)</span> are <span class="math notranslate nohighlight">\(1, 2,\)</span> and <span class="math notranslate nohighlight">\(1\)</span> respectively:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}
+1&amp;&amp;\\
+&amp;2&amp;\\
+&amp;&amp;1\\
+\end{bmatrix}
+\end{split}\]</div>
+<p>The edges <span class="math notranslate nohighlight">\(\{1,2\}\)</span> and <span class="math notranslate nohighlight">\(\{2,3\}\)</span> are present but no others:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}
+1&amp;-1&amp;0\\
+-1&amp;2&amp;-1\\
+0&amp;-1&amp;1\\
+\end{bmatrix}
+\end{split}\]</div>
+<p>The above is the Laplacian for this particular graph!</p>
+<p>Consider the action of a Laplacian matrix on vectors in general:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 [L\vec{x}]_i&amp;=[(D-A)\vec{x}]_i\\
 &amp;=[D\vec{x}-A\vec{x}]_i\\
 \end{split}\]</div>
-<p>We already know how the adjacency matrix <span class="math notranslate nohighlight">\(A\)</span> acts on vectors. Each entry of <span class="math notranslate nohighlight">\(A\vec{x}\)</span> is a summation of neighbor’s values <span class="math notranslate nohighlight">\([A\vec{x}]_i=\sum\limits_{\{i,j\}\in E} x_j\)</span>. Consider how the degree matrix <span class="math notranslate nohighlight">\(D\)</span> acts on vectors:</p>
+<p>We already know how the adjacency matrix <span class="math notranslate nohighlight">\(A\)</span> acts on vectors. Each entry of <span class="math notranslate nohighlight">\(A\vec{x}\)</span> is a summation of neighbor’s values: <span class="math notranslate nohighlight">\([A\vec{x}]_i=\sum\limits_{\{i,j\}\in E} x_j\)</span>. Consider how the degree matrix <span class="math notranslate nohighlight">\(D\)</span> acts on vectors:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 D\vec{x}&amp;=\begin{bmatrix}
 d_G(1)  &amp; 0 &amp; 0 &amp; \cdots &amp; 0\\
 0 &amp; d_G(2) &amp; 0 &amp;\cdots &amp;0\\
-\vdots &amp; &amp; \ddots &amp;\vdots&amp;\vdots\\
+\vdots &amp; \vdots &amp; \ddots &amp;\vdots&amp;\vdots\\
 0 &amp; 0 &amp; \cdots &amp; 0 &amp; d_G(n)
 \end{bmatrix}\begin{bmatrix}
 x_1\\
 x_2\\
-\cdots \\
+\vdots \\
 x_n
 \end{bmatrix}\\
 &amp;= \begin{bmatrix}
@@ -517,20 +537,31 @@ d_G(n)x_n
 &amp;= \sum\limits_{\{i,j\}\in E} x_i-\sum\limits_{\{i,j\}\in E} x_j\\
 &amp;= \sum\limits_{\{i,j\}\in E} x_i-x_j
 \end{split}\]</div>
-<p>This is exactly the operation we wanted from before!</p>
+<p>This is exactly the operation we wanted from before! We are taking the difference between assignment over the edges in our graph.</p>
 </section>
 <section id="laplacian-properties">
 <h2>Laplacian Properties<a class="headerlink" href="#laplacian-properties" title="Link to this heading">#</a></h2>
-<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<div class="proof question admonition" id="question-2">
+<p class="admonition-title"><span class="caption-number">Question 58 </span></p>
+<section class="question-content" id="proof-content">
+<p>What is the trace of <span class="math notranslate nohighlight">\(L\)</span>?</p>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<p class="sd-card-text">Well, <span class="math notranslate nohighlight">\(L\)</span> has diagonal entries corresponding to the degrees of each vertex. That is, <span class="math notranslate nohighlight">\(L_{ii}=d_G(i)\)</span> for all <span class="math notranslate nohighlight">\(i=1,2,\dots, n\)</span>. So, the trace of <span class="math notranslate nohighlight">\(L\)</span> can be computed: tr<span class="math notranslate nohighlight">\((L)=\sum\limits_{i=1}^nL_{ii}=\sum\limits_{i=1}^nd_G(i)\)</span>. What is the sum of the degrees? Remember the Handshaking Lemma! <span class="math notranslate nohighlight">\(\sum\limits_{i=1}^nd_G(i)=2|E|\)</span>. What is the trace of a matrix equal to? The sum of its eigenvalues! This gives us the following theorem.</p>
+<p class="sd-card-text">Well, <span class="math notranslate nohighlight">\(L\)</span> has diagonal entries corresponding to the degrees of each vertex. That is, <span class="math notranslate nohighlight">\(L_{ii}=d_G(i)\)</span> for all <span class="math notranslate nohighlight">\(i=1,2,\dots, n\)</span>. So, the trace of <span class="math notranslate nohighlight">\(L\)</span> can be computed: tr<span class="math notranslate nohighlight">\((L)=\sum\limits_{i=1}^nL_{ii}=\sum\limits_{i=1}^nd_G(i)\)</span>.</p>
+<p class="sd-card-text">What is the sum of the degrees? Remember the Handshaking Lemma! <span class="math notranslate nohighlight">\(\sum\limits_{i=1}^nd_G(i)=2|E|\)</span>.</p>
+<p class="sd-card-text">What is the trace of a matrix equal to? The sum of its eigenvalues! This gives us the following theorem.</p>
 </div>
 </details><p>In contrast to the adjacency matrix where the sum of its eigenvalues is 0, we have an immediate relationship between the sum of the Laplacian eigenvalues and the number of edges:</p>
-<div class="proof theorem admonition" id="theorem-1">
+<div class="proof theorem admonition" id="theorem-3">
 <p class="admonition-title"><span class="caption-number">Theorem 40 </span></p>
 <section class="theorem-content" id="proof-content">
-<p>For a simple graph <span class="math notranslate nohighlight">\(G=(V,E)\)</span>, tr<span class="math notranslate nohighlight">\((L)=2|E|\)</span>. Moreover, for eigenvalues <span class="math notranslate nohighlight">\(\lambda_i\)</span> of <span class="math notranslate nohighlight">\(L\)</span>, <span class="math notranslate nohighlight">\(\sum\limits_{i=1}^n\lambda_i=2|E|\)</span>.</p>
+<p>For a simple graph <span class="math notranslate nohighlight">\(G=(V,E)\)</span>, tr<span class="math notranslate nohighlight">\((L)=2|E|\)</span>. Moreover, for eigenvalues <span class="math notranslate nohighlight">\(\lambda_i\)</span> of <span class="math notranslate nohighlight">\(L\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\sum\limits_{i=1}^n\lambda_i=2|E|
+\]</div>
 </section>
 </div><p>Consider again how <span class="math notranslate nohighlight">\(L\)</span> acts on vectors <span class="math notranslate nohighlight">\(\vec{x}\)</span>:</p>
 <div class="math notranslate nohighlight">
@@ -565,13 +596,13 @@ L\mathbb{1}&amp;=\begin{bmatrix}
 \end{bmatrix}=0\cdot \mathbb{1}
 \end{split}\]</div>
 <p>That is, the Laplacian always has <span class="math notranslate nohighlight">\(\mathbb{1}\)</span> as an eigenvector corresponding to zero.</p>
-<div class="proof theorem admonition" id="theorem-2">
+<div class="proof theorem admonition" id="theorem-4">
 <p class="admonition-title"><span class="caption-number">Theorem 41 </span></p>
 <section class="theorem-content" id="proof-content">
 <p><span class="math notranslate nohighlight">\(\mathbb{1}\)</span> is an eigenvector of <span class="math notranslate nohighlight">\(L\)</span> corresponding to zero.</p>
 </section>
 </div><p>Moreover, we have the following stronger result that we state without proof (but feel free to explore why this might be true).</p>
-<div class="proof theorem admonition" id="theorem-3">
+<div class="proof theorem admonition" id="theorem-5">
 <p class="admonition-title"><span class="caption-number">Theorem 42 </span></p>
 <section class="theorem-content" id="proof-content">
 <p>If <span class="math notranslate nohighlight">\(G\)</span> is connected, there is only one eigenvalue that is zero (and <span class="math notranslate nohighlight">\(\mathbb{1}\)</span> will be the corresponding eigenvector).</p>
@@ -593,7 +624,7 @@ L\mathbb{1}&amp;=\begin{bmatrix}
 &amp;= \sum_{\{i,j\}\in E}(x_i-x_j)^2
 \end{split}\]</div>
 <p>This gives us a nice way to relate the action of <span class="math notranslate nohighlight">\(L\)</span> on vectors <span class="math notranslate nohighlight">\(\vec{x}\)</span> using <it>edges</it> in the graph!</p>
-<div class="proof theorem admonition" id="theorem-4">
+<div class="proof theorem admonition" id="theorem-6">
 <p class="admonition-title"><span class="caption-number">Theorem 43 </span></p>
 <section class="theorem-content" id="proof-content">
 <p>Let a simple graph <span class="math notranslate nohighlight">\(G=(V,E)\)</span> have Laplacian <span class="math notranslate nohighlight">\(L\)</span>. Then for vectors <span class="math notranslate nohighlight">\(\vec{x}\)</span>,</p>
@@ -670,7 +701,7 @@ L\mathbb{1}&amp;=\begin{bmatrix}
     <i class="fa-solid fa-list"></i> Contents
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivating-the-laplacian-definition">Motivating the Laplacian Definition</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laplacian-properties">Laplacian Properties</a></li>
@@ -715,8 +746,8 @@ By Garrett Kepler
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
 
   <footer class="bd-footer">
   </footer>

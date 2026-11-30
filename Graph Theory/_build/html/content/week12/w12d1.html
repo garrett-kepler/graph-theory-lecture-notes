@@ -27,8 +27,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
@@ -40,10 +40,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
     <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
@@ -64,34 +64,27 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'content/week12/w12d1';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Lecture 25: Structure &amp; Eigenvector" href="w12d2.html" />
+    <link rel="next" title="Lecture 26: Structure &amp; Eigenvector" href="w12d2.html" />
     <link rel="prev" title="Lecture 24: Higher Matrix Theory &amp; Adjacency Matrix Intro" href="../week11/w11d3.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../../_static/searchtools.js"></script>
-    <script src="../../_static/language_data.js"></script>
-    <script src="../../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-  
-  
-  
+
   
   <dialog id="pst-search-dialog">
     
@@ -117,51 +110,7 @@
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -278,11 +227,13 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 12--Spectral Graph Theory (Adjacency)</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 25: Walks &amp; Eigenvalues</a></li>
-<li class="toctree-l1"><a class="reference internal" href="w12d2.html">Lecture 25: Structure &amp; Eigenvector</a></li>
+<li class="toctree-l1"><a class="reference internal" href="w12d2.html">Lecture 26: Structure &amp; Eigenvector</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 13--Spectral Graph Theory (Laplacian) &amp; Random Graphs</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../week13/w13d1.html">Lecture 26: Laplacian Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week13/w13d1.html">Lecture 27: Laplacian Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week13/w13d2.html">Lecture 28: Laplacian Properties &amp; Fiedler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week13/w13d3.html">Lecture 29: Random Graphs</a></li>
 </ul>
 
     </div>
@@ -427,7 +378,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#walks-eigenvalues">Walks &amp; Eigenvalues</a></li>
 </ul>
@@ -451,6 +402,25 @@
 <section class="theorem-content" id="proof-content">
 <p>Let <span class="math notranslate nohighlight">\(G=(V,E)\)</span> be a simple graph on <span class="math notranslate nohighlight">\(n\)</span> vertices and <span class="math notranslate nohighlight">\(A=A(G)\)</span> be its adjacency matrix. Then, <span class="math notranslate nohighlight">\((A^k)_{ij}\)</span> counts the number of distinct <span class="math notranslate nohighlight">\(ij\)</span>-walks of length <span class="math notranslate nohighlight">\(k\)</span>.</p>
 </section>
+</div><div class="proof question admonition" id="question-1">
+<p class="admonition-title"><span class="caption-number">Question 51 </span></p>
+<section class="question-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Find the adjacency matrix <span class="math notranslate nohighlight">\(A\)</span> for the following graph.</p></li>
+<li><p>Compute <span class="math notranslate nohighlight">\(A^2\)</span> and <span class="math notranslate nohighlight">\(A^3\)</span>.</p></li>
+</ol>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/7.png"><img alt="../../_images/7.png" class="align-center" src="../../_images/7.png" style="height: 120px;" />
+</a>
+<br>
+<br>
+</section>
+</div><div class="proof question admonition" id="question-2">
+<p class="admonition-title"><span class="caption-number">Question 52 </span></p>
+<section class="question-content" id="proof-content">
+<p>What does tr<span class="math notranslate nohighlight">\((A^k)\)</span> represent in terms of a graph?</p>
+</section>
 </div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
@@ -464,7 +434,7 @@
 </details></section>
 <section id="walks-eigenvalues">
 <h2>Walks &amp; Eigenvalues<a class="headerlink" href="#walks-eigenvalues" title="Link to this heading">#</a></h2>
-<div class="proof theorem admonition" id="theorem-1">
+<div class="proof theorem admonition" id="theorem-3">
 <p class="admonition-title"><span class="caption-number">Theorem 38 </span></p>
 <section class="theorem-content" id="proof-content">
 <p>Let <span class="math notranslate nohighlight">\(G=(V,E)\)</span> be a simple graph on <span class="math notranslate nohighlight">\(n\)</span> vertices and <span class="math notranslate nohighlight">\(A=A(G)\)</span> be its adjacency matrix. Then, tr<span class="math notranslate nohighlight">\((A^k)=\sum\limits_{i=1}^n\lambda_i^k\)</span> where <span class="math notranslate nohighlight">\(\lambda_i\)</span> is an eigenvalue of <span class="math notranslate nohighlight">\(A\)</span>.</p>
@@ -473,7 +443,7 @@
 <p>Proof. Homework problem! (Hint: show that <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(A^k\)</span> share eigenvalues and eigenvectors then use that the trace is the sum of eigenvalues)</p>
 </div>
 <p>Since tr<span class="math notranslate nohighlight">\((A^k)\)</span> counts the total number of closed walks of length <span class="math notranslate nohighlight">\(k\)</span> in a graph, we know the following:</p>
-<div class="proof corollary admonition" id="corollary-2">
+<div class="proof corollary admonition" id="corollary-4">
 <p class="admonition-title"><span class="caption-number">Corollary 4 </span></p>
 <section class="corollary-content" id="proof-content">
 <p>tr<span class="math notranslate nohighlight">\((A^k)=\sum\limits_{i=1}^n\lambda_i^k\)</span> counts the number of closed walks of length <span class="math notranslate nohighlight">\(k\)</span>.</p>
@@ -484,7 +454,12 @@
 <li><p>Raise each one to the power <span class="math notranslate nohighlight">\(k\)</span> and add them up</p></li>
 </ol>
 <p>The result will be <it>exactly</it> the number we seek. Magic!</p>
+<div class="proof question admonition" id="question-5">
+<p class="admonition-title"><span class="caption-number">Question 53 </span></p>
+<section class="question-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\mathbb{1}\)</span> be the vector with 1 for each entry. What is <span class="math notranslate nohighlight">\(A\mathbb{1}\)</span>?</p>
 </section>
+</div></section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -531,7 +506,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Lecture 25: Structure &amp; Eigenvector</p>
+        <p class="prev-next-title">Lecture 26: Structure &amp; Eigenvector</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -552,7 +527,7 @@
     <i class="fa-solid fa-list"></i> Contents
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#walks-eigenvalues">Walks &amp; Eigenvalues</a></li>
 </ul>
@@ -596,8 +571,8 @@ By Garrett Kepler
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
 
   <footer class="bd-footer">
   </footer>

@@ -27,8 +27,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
@@ -40,10 +40,10 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
     <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
@@ -64,33 +64,26 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'content/week13/w13d3';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="prev" title="Lecture 28: Laplacian Properties &amp; Fiedler" href="w13d2.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-  
-    
-    <script src="../../_static/searchtools.js"></script>
-    <script src="../../_static/language_data.js"></script>
-    <script src="../../searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
-  
-  
-  
+
   
   <dialog id="pst-search-dialog">
     
@@ -116,51 +109,7 @@
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -428,7 +377,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-theory">Probability Theory</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-builder">Intuition Builder</a></li>
@@ -448,7 +397,15 @@
 <h1>Lecture 29: Random Graphs<a class="headerlink" href="#lecture-29-random-graphs" title="Link to this heading">#</a></h1>
 <section id="warmup">
 <h2>Warmup<a class="headerlink" href="#warmup" title="Link to this heading">#</a></h2>
-<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<div class="proof question admonition" id="question-0">
+<p class="admonition-title"><span class="caption-number">Question 60 </span></p>
+<section class="question-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Flipping a fair coin, how often would you expect to see heads? Tails?</p></li>
+<li><p>What is the average value you would expect to see when rolling a fair 6-sided dice?</p></li>
+</ol>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <ol class="arabic simple">
@@ -460,7 +417,7 @@
 <section id="probability-theory">
 <h2>Probability Theory<a class="headerlink" href="#probability-theory" title="Link to this heading">#</a></h2>
 <p>You may have some previous experience with probability. Maybe from a statistics course or from a probability section in a discrete mathematics class. Here, we’ll define a few concepts that are fundamental.</p>
-<div class="proof definition admonition" id="definition-0">
+<div class="proof definition admonition" id="definition-1">
 <p class="admonition-title"><span class="caption-number">Definition 67 </span> (Probability)</p>
 <section class="definition-content" id="proof-content">
 <p>Let <span class="math notranslate nohighlight">\(\Omega=\{\omega_1,\omega_2,\dots, \omega_n\}\)</span> be a set of events (sometimes called the <it>sample space</it>). A <it>probability function over <span class="math notranslate nohighlight">\(\Omega\)</span></it> is a function <span class="math notranslate nohighlight">\(\mathbb{P}:\Omega\to [0,1]\)</span> such that</p>
@@ -469,10 +426,10 @@
 <li><p><span class="math notranslate nohighlight">\(\sum\limits_{i=1}^n\mathbb{P}[\omega_i]=1\)</span></p></li>
 </ol>
 </section>
-</div><p>This definition of probability is rather intuitive. We have a set of events, <span class="math notranslate nohighlight">\(\Omega\)</span>. We assign each event a certain chance of occuring. Requirement 1 says this chance must be negative. A negative chance of heads versus tails makes no physical sense. Likewise, requirement 2 says the chance that literally any event occurs must be 1. That is, out of all the things to happen, there is a 100% that something will happen.</p>
-<p>The warmup questions are great examples of probability function. For example, in question 1, the set of events is <span class="math notranslate nohighlight">\(\Omega=\{\)</span>heads, tails<span class="math notranslate nohighlight">\(\}\)</span>. The probability function we mention is <span class="math notranslate nohighlight">\(\mathbb{P}[\)</span> heads <span class="math notranslate nohighlight">\(]=\frac{1}{2}\)</span> and <span class="math notranslate nohighlight">\(\mathbb{P}[\)</span> tails <span class="math notranslate nohighlight">\(]=\frac{1}{2}\)</span>. Note that <span class="math notranslate nohighlight">\(\frac{1}{2}\geq 0\)</span> and <span class="math notranslate nohighlight">\(\frac{1}{2}+\frac{1}{2}=1\)</span>.</p>
+</div><p>This definition of probability is rather intuitive. We have a set of events, <span class="math notranslate nohighlight">\(\Omega\)</span>. We assign each event a certain chance of occuring. Requirement 1 says this chance must be non-negative. A negative chance of heads versus tails makes no physical sense. Likewise, requirement 2 says the chance that literally any event occurs must be 1. That is, out of all the things to happen, there is a 100% that something will happen.</p>
+<p>The warmup questions are great examples of probability functions. For example, in question 1, the set of events is <span class="math notranslate nohighlight">\(\Omega=\{\)</span>heads, tails<span class="math notranslate nohighlight">\(\}\)</span>. The probability function we mention is <span class="math notranslate nohighlight">\(\mathbb{P}[\)</span> heads <span class="math notranslate nohighlight">\(]=\frac{1}{2}\)</span> and <span class="math notranslate nohighlight">\(\mathbb{P}[\)</span> tails <span class="math notranslate nohighlight">\(]=\frac{1}{2}\)</span>. Note that <span class="math notranslate nohighlight">\(\frac{1}{2}\geq 0\)</span> and <span class="math notranslate nohighlight">\(\frac{1}{2}+\frac{1}{2}=1\)</span>.</p>
 <p>Notice that warmup question 2 has numerical values: integers 1 through 6. In contrast, warmup question 1 does not: heads and tails. It can be convenient to take these non-numerical values and assign them numerical values. This is what we call a <u>random variable</u>. Random variables represent events with numbers.</p>
-<div class="proof definition admonition" id="definition-1">
+<div class="proof definition admonition" id="definition-2">
 <p class="admonition-title"><span class="caption-number">Definition 68 </span> (Random Variables)</p>
 <section class="definition-content" id="proof-content">
 <p>Let <span class="math notranslate nohighlight">\(\Omega\)</span> be a set of events. A <it>random variable</it> <span class="math notranslate nohighlight">\(X:\Omega\to \mathbb{R}\)</span> is a function that assigns events in <span class="math notranslate nohighlight">\(\Omega\)</span> a real-number value.</p>
@@ -486,9 +443,9 @@ X=\begin{cases}
 0~~\text{if tails}
 \end{cases}
 \end{split}\]</div>
-<p>This random variable takes in events from <span class="math notranslate nohighlight">\(\Omega=\{\omega_1=\)</span>heads, <span class="math notranslate nohighlight">\(\omega_2=\)</span>tails<span class="math notranslate nohighlight">\(\}\)</span> that have been assigned <span class="math notranslate nohighlight">\(\mathbb{P}[\omega_i]=\frac{1}{2}\)</span>.</p>
+<p>This random variable takes in events from <span class="math notranslate nohighlight">\(\Omega=\{\omega_1=\)</span>heads, <span class="math notranslate nohighlight">\(\omega_2=\)</span>tails<span class="math notranslate nohighlight">\(\}\)</span> that have been assigned <span class="math notranslate nohighlight">\(\mathbb{P}[\omega_i]=\frac{1}{2}\)</span>. As such, <span class="math notranslate nohighlight">\(X\)</span> has a <span class="math notranslate nohighlight">\(\frac{1}{2}\)</span> probability of being 1 and being 0.</p>
 <p>Random variables are useful because now we can ask questions about average values. After all, the average of heads and tails makes no sense. But, the average of 0 and 1 does.</p>
-<div class="proof definition admonition" id="definition-2">
+<div class="proof definition admonition" id="definition-3">
 <p class="admonition-title"><span class="caption-number">Definition 69 </span> (Expected Value)</p>
 <section class="definition-content" id="proof-content">
 <p>Let <span class="math notranslate nohighlight">\(\Omega\)</span> be some <u>finite</u> set of events and <span class="math notranslate nohighlight">\(\mathbb{P}\)</span> be some probability function over <span class="math notranslate nohighlight">\(\Omega\)</span>. Let <span class="math notranslate nohighlight">\(X\)</span> be some random variable over <span class="math notranslate nohighlight">\(\Omega\)</span> that takes on value <span class="math notranslate nohighlight">\(x_i\)</span>. Then, we define the <u>expected value</u> of <span class="math notranslate nohighlight">\(X\)</span>, <span class="math notranslate nohighlight">\(\mathbb{E}[X]\)</span>, as</p>
@@ -517,13 +474,25 @@ X=\begin{cases}
 <p>One useful property of expectation is “linearity”. That is, for random variables <span class="math notranslate nohighlight">\(X_i\)</span> and scalars <span class="math notranslate nohighlight">\(a_i\)</span>, we have</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\mathbb{E}[\sum_{i=1}^ma_iX_i]&amp;=\sum_{i=1}^n\mathbb{E}[a_iX_i]\\
-&amp;=\sum_{i=1}^na_i\mathbb{E}[X_i]
+\mathbb{E}[\sum_{i=1}^ma_iX_i]&amp;=\sum_{i=1}^m\mathbb{E}[a_iX_i]\\
+&amp;=\sum_{i=1}^ma_i\mathbb{E}[X_i]
 \end{split}\]</div>
 </section>
 <section id="intuition-builder">
 <h2>Intuition Builder<a class="headerlink" href="#intuition-builder" title="Link to this heading">#</a></h2>
-<p>A couple of things you need to ask yourself:</p>
+<div class="proof question admonition" id="question-4">
+<p class="admonition-title"><span class="caption-number">Question 61 </span></p>
+<section class="question-content" id="proof-content">
+<p>The Pullman Transit will come to a certain stop at 8 minutes and 2 minutes on repeated intervals.</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.8.png"><img alt="../../_images/w13.8.png" class="align-center" src="../../_images/w13.8.png" style="height: 120px;" />
+</a>
+<br>
+<br>
+<p>What is the expected value for wait time of bus riders at this stop?</p>
+</section>
+</div><p>A couple of things you need to ask yourself:</p>
 <ol class="arabic simple">
 <li><p>What is your set of outcomes <span class="math notranslate nohighlight">\(\Omega\)</span>?</p></li>
 <li><p>What is your probability <span class="math notranslate nohighlight">\(\mathbb{P}\)</span>?</p></li>
@@ -544,7 +513,15 @@ X=\begin{cases}
 <li><p>For each pair of distinct vertices <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>, add the edge <span class="math notranslate nohighlight">\(\{i,j\}\)</span> with probability <span class="math notranslate nohighlight">\(p\)</span> (<span class="math notranslate nohighlight">\(0\leq p\leq 1\)</span>).</p></li>
 </ol>
 <p>In essence, we are doing a coin flip to decide whether two distinct vertices are connected. This coin flip could be fair or biased depending on our choice of <span class="math notranslate nohighlight">\(p\)</span>. We call these graphs “Erdős–Rényi graphs”. Oftentimes, we denote the random variable representing the resulting graph in this process as <span class="math notranslate nohighlight">\(G(n,p)\)</span>.</p>
-<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<div class="proof question admonition" id="question-5">
+<p class="admonition-title"><span class="caption-number">Question 62 </span></p>
+<section class="question-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>What is the Erdős–Rényi graph you will get if <span class="math notranslate nohighlight">\(p=1\)</span>?</p></li>
+<li><p>What is the Erdős–Rényi graph you will get if <span class="math notranslate nohighlight">\(p=0\)</span>?</p></li>
+</ol>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <ol class="arabic simple">
@@ -553,7 +530,7 @@ X=\begin{cases}
 </ol>
 </div>
 </details><p>Intuitively, if we increase <span class="math notranslate nohighlight">\(p\)</span>, there is a higher chance edges will be added. That is, we should <it>expect</it> there to be more edges. Let us prove this!</p>
-<div class="proof theorem admonition" id="theorem-3">
+<div class="proof theorem admonition" id="theorem-6">
 <p class="admonition-title"><span class="caption-number">Theorem 49 </span></p>
 <section class="theorem-content" id="proof-content">
 <p>The expected number of edges in an Erdős–Rényi graph on <span class="math notranslate nohighlight">\(n\)</span> vertices and probability <span class="math notranslate nohighlight">\(p\)</span> is <span class="math notranslate nohighlight">\(\binom{n}{2}p\)</span>.</p>
@@ -576,26 +553,35 @@ X=\begin{cases}
 <p>So, using linearity of expectation,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\mathbb{E}[|E|] &amp;= \mathbb{E}\left[\sum\limits_{\text{possible} \{i,j\}} \mathbb{1}_{ij}\right]\\
+\mathbb{E}[~|E|~] &amp;= \mathbb{E}\left[\sum\limits_{\text{possible} \{i,j\}} \mathbb{1}_{ij}\right]\\
 &amp;= \sum\limits_{\text{possible} \{i,j\}}\mathbb{E}[\mathbb{1}_{ij}]
 \end{split}\]</div>
 <p>Using our definition of expectation, <span class="math notranslate nohighlight">\(\mathbb{E}[\mathbb{1}_{ij}]=p\cdot 1+(1-p)\cdot 0\)</span>. Thus,</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\mathbb{E}[|E|]&amp;= \sum\limits_{\text{possible} \{i,j\}}\mathbb{E}[\mathbb{1}_{ij}]\\
+\mathbb{E}[~|E|~]&amp;= \sum\limits_{\text{possible} \{i,j\}}\mathbb{E}[\mathbb{1}_{ij}]\\
 &amp;= \sum\limits_{\text{possible} \{i,j\}} p\cdot 1+(1-p)\cdot 0\\
 &amp;= \sum\limits_{\text{possible} \{i,j\}} p\\
 &amp;= \binom{n}{2}p
 \end{split}\]</div>
 </div>
-<p>This matches our intuition! If I raise the probability that any edge gets added, I should expect more edges. But, the benefit here is that we can quantify that expected value. Again, note that if I set <span class="math notranslate nohighlight">\(p\)</span> to a particular value, there may be no graph that has that number. This expected value may have no actual graph that obtains it just like the 6-sided dice has no 3.5 side. But, we understand something now about the behavior of Erdős–Rényi graphs.</p>
+<p>This matches our intuition! If I raise the probability that any edge gets added, I should expect more edges. But, the benefit here is that we can quantify that expected value. Again, note that if I set <span class="math notranslate nohighlight">\(p\)</span> to a particular value, there may be no graph that has that number of edges. This expected value may have no actual graph that obtains it just like the 6-sided dice has no 3.5 side. But, we understand something now about the behavior of Erdős–Rényi graphs.</p>
 <p>This is the simplest form of random graphs. You can imagine your own and explore some other examples. One natural extension of this model is the <u>Stochastic Block Model</u>. It works in the following way:</p>
 <ol class="arabic simple">
 <li><p>Take <span class="math notranslate nohighlight">\(n\)</span> labelled vertices and group them into <span class="math notranslate nohighlight">\(k\)</span> communities.</p></li>
 <li><p>For each pair of communities <span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(J\)</span>, add an edge between a member of <span class="math notranslate nohighlight">\(I\)</span> with a member of <span class="math notranslate nohighlight">\(J\)</span> with probability <span class="math notranslate nohighlight">\(p_{IJ}\)</span>.</p></li>
 </ol>
 <p>You could try working out the following:</p>
+<div class="proof question admonition" id="question-7">
+<p class="admonition-title"><span class="caption-number">Question 63 </span></p>
+<section class="question-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>What is the expected number of edges in a Stochastic Block Model graph?</p></li>
+<li><p>What is the expected number of triangles in an Erdős–Rényi graph? Quadrilaterals?</p></li>
+<li><p>What is the expected largest adjacency matrix eigenvalue of an Erdős–Rényi graph? Smallest?</p></li>
+</ol>
 </section>
+</div></section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -654,7 +640,7 @@ X=\begin{cases}
     <i class="fa-solid fa-list"></i> Contents
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-theory">Probability Theory</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-builder">Intuition Builder</a></li>
@@ -700,8 +686,8 @@ By Garrett Kepler
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
 
   <footer class="bd-footer">
   </footer>
