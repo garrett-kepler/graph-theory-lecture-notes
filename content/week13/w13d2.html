@@ -1,0 +1,681 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lecture 28: Laplacian Properties &amp; Fiedler &#8212; Math 453 Lecture Notes</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/week13/w13d2';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Lecture 29: Random Graphs" href="w13d3.html" />
+    <link rel="prev" title="Lecture 27: Laplacian Matrix" href="w13d1.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Math 453 Lecture Notes</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Welcome!
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1--Sets &amp; Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week1/w1d1.html">Lecture 1: Basics of Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week1/w1d2.html">Lecture 2: Basics of Graphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2--Isomorphism &amp; Paths</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week2/w2d1.html">Lecture 3: Isomorphism and Connectedness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week2/w2d2.html">Lecture 4: Paths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week2/w2d3.html">Lecture 5: Trails &amp; Walks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3--Subgraphs &amp; Graph Parameters</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week3/w3d1.html">Lecture 6: Subgraphs &amp; Colorings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week3/w3d2.html">Lecture 7: Pigeonhole Principle &amp; Its Applications</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 4--Connectivity</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week4/w4d1.html">Lecture 8: Introduction to Connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week4/w4d2.html">Lecture 9: More Connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week4/w4d3.html">Lecture 10: Trees, Forests, &amp; Connectivity</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 5--Trees</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week5/w5d1.html">Lecture 11: More on Trees</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 6--Bipartiteness &amp; Menger's Theorem</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week6/w6d1.html">Lecture 12: Bipartite Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week6/w6d2.html">Lecture 13: Menger’s Theorem &amp; Proof Technique</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week6/w6d3.html">Lecture 14: Menger’s Theorem &amp; Proof</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 7--Introduction to Graph Algorithms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week7/w7d1.html">Lecture 15: Algorithmic Thinking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week7/w7d2.html">Lecture 16: Kruskal’s Algorithm</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 8--Breadth-First &amp; Depth-First Search</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week8/w8d1.html">Lecture 15: Kruskal’s &amp; Breadth-First Search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week8/w8d2.html">Lecture 16: Breadth-First Search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week8/w8d3.html">Lecture 17: Depth-First Search</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 9--Dijkstra's</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week9/w9d1.html">Lecture 18: Introduction to Dijkstra’s Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week9/w9d2.html">Lecture 19: Dijkstra’s Algorithm Works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week9/w9d3.html">Lecture 20: Dijkstra’s Algorithm Works (continued)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 10--Network Flows</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week10/w10d1.html">Lecture 21: Network Flows</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 11--Linear Algebra Review</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week11/w11d1.html">Lecture 22: Linear Algebra Review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week11/w11d2.html">Lecture 23: Linear Algebra Review (continued)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week11/w11d3.html">Lecture 24: Higher Matrix Theory &amp; Adjacency Matrix Intro</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 12--Spectral Graph Theory (Adjacency)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week12/w12d1.html">Lecture 25: Walks &amp; Eigenvalues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week12/w12d2.html">Lecture 26: Structure &amp; Eigenvector</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 13--Spectral Graph Theory (Laplacian) &amp; Random Graphs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="w13d1.html">Lecture 27: Laplacian Matrix</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 28: Laplacian Properties &amp; Fiedler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="w13d3.html">Lecture 29: Random Graphs</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/content/week13/w13d2.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lecture 28: Laplacian Properties & Fiedler</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-laplacian-properties">Further Laplacian Properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fiedler-value-fiedler-vector">Fiedler Value &amp; Fiedler Vector</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-28-laplacian-properties-fiedler">
+<h1>Lecture 28: Laplacian Properties &amp; Fiedler<a class="headerlink" href="#lecture-28-laplacian-properties-fiedler" title="Link to this heading">#</a></h1>
+<p>Recall that last class we showed the following:</p>
+<div class="math notranslate nohighlight">
+\[
+\vec{x}^TL\vec{x}=\sum_{\{i,j\}\in E}(x_i-x_j)^2
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(L\)</span> is the Laplacian of some simple graph <span class="math notranslate nohighlight">\(G=(V,E)\)</span>.</p>
+<div class="proof question admonition" id="question-0">
+<p class="admonition-title"><span class="caption-number">Question 59 </span></p>
+<section class="question-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\vec{x}\)</span> be some non-zero vector with real entries.</p>
+<ol class="arabic simple">
+<li><p>Write out a formula for <span class="math notranslate nohighlight">\(\frac{\vec{x}^TL\vec{x}}{\vec{x}^T\vec{x}}\)</span>.</p></li>
+<li><p>What if <span class="math notranslate nohighlight">\(\vec{x}\)</span> is an eigenvector corresponding to eigenvalue <span class="math notranslate nohighlight">\(\lambda\)</span>?</p></li>
+</ol>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ol class="arabic simple">
+<li><p class="sd-card-text">Well, we have the numerator from before. The denominator, <span class="math notranslate nohighlight">\(\vec{x}^T\vec{x}\)</span> can be computed simply:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vec{x}^T\vec{x}&amp;=\begin{bmatrix}x_1~~x_2~~\cdots~~x_n\end{bmatrix}\begin{bmatrix}x_1\\
+x_2\\
+\vdots\\
+x_n
+\end{bmatrix}\\
+&amp;=x_1\cdot x_1+x_2\cdot x_2+\cdots +x_n\cdot x_n\\
+&amp;= \sum_{i=1}^nx_i^2
+\end{split}\]</div>
+<p class="sd-card-text">So, the fraction from before becomes:</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\vec{x}^TL\vec{x}}{\vec{x}^T\vec{x}}=\frac{\sum\limits_{\{i,j\}\in E}(x_i-x_j)^2}{\sum\limits_{i=1}^nx_i^2}
+\]</div>
+<ol class="arabic simple" start="2">
+<li><p class="sd-card-text">If we have that <span class="math notranslate nohighlight">\(\vec{x}\)</span> is an eigenvector, then we can simplify things. If <span class="math notranslate nohighlight">\(L\vec{x}=\lambda \vec{x}\)</span>, we can multiply on the left by <span class="math notranslate nohighlight">\(\vec{x}^T\)</span>:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+L\vec{x}=\lambda \vec{x} \to \vec{x}^TL\vec{x}=\lambda \vec{x}^T\vec{x}
+\]</div>
+<p class="sd-card-text">Since <span class="math notranslate nohighlight">\(\vec{x}\)</span> is an eigenvector, its nonzero such that we can divide by <span class="math notranslate nohighlight">\(\vec{x}^T\vec{x}\)</span> to obtain the following:</p>
+<div class="math notranslate nohighlight">
+\[
+\vec{x}^TL\vec{x}=\lambda \vec{x}^T\vec{x} \to \lambda = \frac{\vec{x}^TL\vec{x}}{\vec{x}^T\vec{x}}
+\]</div>
+<p class="sd-card-text">This can be very useful! What we have is that if <span class="math notranslate nohighlight">\(\vec{x}\)</span> is an eigenvector corresponding to <span class="math notranslate nohighlight">\(\lambda\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[
+\lambda = \frac{\vec{x}^TL\vec{x}}{\vec{x}^T\vec{x}}=\frac{\sum\limits_{\{i,j\}\in E}(x_i-x_j)^2}{\sum\limits_{i=1}^nx_i^2}
+\]</div>
+<p class="sd-card-text">Its also true about any matrix’s eigenvectors and eigenvalues not just the Laplacian.</p>
+</div>
+</details><section id="further-laplacian-properties">
+<h2>Further Laplacian Properties<a class="headerlink" href="#further-laplacian-properties" title="Link to this heading">#</a></h2>
+<div class="proof theorem admonition" id="theorem-1">
+<p class="admonition-title"><span class="caption-number">Theorem 44 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\vec{x}\)</span> be an eigenvector of <span class="math notranslate nohighlight">\(L\)</span> corresponding to <span class="math notranslate nohighlight">\(\lambda\)</span>. Then,</p>
+<div class="math notranslate nohighlight">
+\[
+\lambda = \frac{\vec{x}^TL\vec{x}}{\vec{x}^T\vec{x}}=\frac{\sum\limits_{\{i,j\}\in E}(x_i-x_j)^2}{\sum\limits_{i=1}^nx_i^2}
+\]</div>
+</section>
+</div><p>What is also true is that an eigenvector <span class="math notranslate nohighlight">\(\vec{x}\)</span> of <span class="math notranslate nohighlight">\(L\)</span> will have real entries. So, if we have an eigenvector <span class="math notranslate nohighlight">\(\vec{x}\)</span>, we have a sum of <span class="math notranslate nohighlight">\((x_i-x_j)^2\)</span> which will be non-negative. Likewise, if we have an eigenvector <span class="math notranslate nohighlight">\(\vec{x}\)</span>, <span class="math notranslate nohighlight">\(\sum\limits_{i=1}^nx_i^2\)</span> will be positive. So, for each eigenvalue <span class="math notranslate nohighlight">\(\lambda\)</span> and its eigenvector <span class="math notranslate nohighlight">\(\vec{x}\)</span>, we have</p>
+<div class="math notranslate nohighlight">
+\[
+\lambda =\frac{\sum\limits_{\{i,j\}\in E}(x_i-x_j)^2}{\sum\limits_{i=1}^nx_i^2}\geq 0
+\]</div>
+<p>So, we know the following:</p>
+<div class="proof theorem admonition" id="theorem-2">
+<p class="admonition-title"><span class="caption-number">Theorem 45 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>All eigenvalues of <span class="math notranslate nohighlight">\(L\)</span> are greater than or equal to 0.</p>
+</section>
+</div><p>(Another word we use when this occurs is “positive semi-definite”. This class of matrices are particularly useful in applications.)</p>
+<p>Recall from last class that we showed <span class="math notranslate nohighlight">\(L\)</span> will always have at least one eigenvalue zero. We also stated the following:</p>
+<div class="proof theorem admonition" id="theorem-3">
+<p class="admonition-title"><span class="caption-number">Theorem 46 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(G\)</span> is connected, its corresponding Laplacian <span class="math notranslate nohighlight">\(L\)</span> will have only one eigenvalue zero.</p>
+</section>
+</div><p>If all eigenvalues are at least zero and only one is zero, we also know the following:</p>
+<div class="proof corollary admonition" id="corollary-4">
+<p class="admonition-title"><span class="caption-number">Corollary 5 </span></p>
+<section class="corollary-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(G\)</span> is connected, its corresponding Laplacian <span class="math notranslate nohighlight">\(L\)</span> will have only one eigenvalue zero and all other eigenvalues will be positive.</p>
+</section>
+</div></section>
+<section id="fiedler-value-fiedler-vector">
+<h2>Fiedler Value &amp; Fiedler Vector<a class="headerlink" href="#fiedler-value-fiedler-vector" title="Link to this heading">#</a></h2>
+<p>Note that <span class="math notranslate nohighlight">\(L=L^T\)</span>. That is, <span class="math notranslate nohighlight">\(L\)</span> is symmetric. These types of matrices have useful properties. One useful property is that we know something about the relationship of eigenvectors.</p>
+<div class="proof theorem admonition" id="theorem-5">
+<p class="admonition-title"><span class="caption-number">Theorem 47 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>If <span class="math notranslate nohighlight">\(L\vec{x}=\lambda \vec{x}\)</span> and <span class="math notranslate nohighlight">\(L\vec{y}=\mu \vec{y}\)</span> where <span class="math notranslate nohighlight">\(\lambda\neq \mu\)</span>, then <span class="math notranslate nohighlight">\(\vec{x}^T\vec{y}=0\)</span>.</p>
+</section>
+</div><div class="proof admonition" id="proof">
+<p>Proof. Well, multiplying by <span class="math notranslate nohighlight">\(L\vec{y}=\mu\vec{y}\)</span> on the left by <span class="math notranslate nohighlight">\(\vec{x}^T\)</span>, we get <span class="math notranslate nohighlight">\(\vec{x}^TL\vec{y}=\mu\vec{x}^T\vec{y}\)</span>. Consider then <span class="math notranslate nohighlight">\(L\vec{x}=\lambda\vec{x}\)</span>. Taking the transpose of both sides means <span class="math notranslate nohighlight">\(\vec{x}^TL^T=\lambda\vec{x}^T\)</span>. Multiplying by <span class="math notranslate nohighlight">\(\vec{y}\)</span> on the right, we obtain <span class="math notranslate nohighlight">\(\vec{x}^TL^T\vec{y}=\lambda\vec{x}^T\vec{y}\)</span>. Since <span class="math notranslate nohighlight">\(L=L^T\)</span>, we can substitute in to get <span class="math notranslate nohighlight">\(\vec{x}^TL\vec{y}=\lambda\vec{x}^T\vec{y}\)</span>.</p>
+<p>So, <span class="math notranslate nohighlight">\(\vec{x}^TL\vec{y}=\mu\vec{x}^T\vec{y}\)</span> and also <span class="math notranslate nohighlight">\(\vec{x}^TL\vec{y}=\lambda\vec{x}^T\vec{y}\)</span>. Taking the difference, we have <span class="math notranslate nohighlight">\(\vec{x}^TL\vec{y}-\vec{x}^TL\vec{y}=\mu\vec{x}^T\vec{y}-\lambda\vec{x}^T\vec{y}\)</span> such that <span class="math notranslate nohighlight">\(0=\mu\vec{x}^T\vec{y}-\lambda\vec{x}^T\vec{y}=(\mu-\lambda)\vec{x}^T\vec{y}\)</span>. If <span class="math notranslate nohighlight">\(\mu\neq \lambda\)</span>, then <span class="math notranslate nohighlight">\(\mu-\lambda\neq 0\)</span>. So, if <span class="math notranslate nohighlight">\((\mu-\lambda)\vec{x}^T\vec{y}=0\)</span> and <span class="math notranslate nohighlight">\(\mu-\lambda\neq 0\)</span>, then <span class="math notranslate nohighlight">\(\vec{x}^T\vec{y}\)</span> must be 0.</p>
+</div>
+<p>If <span class="math notranslate nohighlight">\(G\)</span> is connected, we know there will only be one zero eigenvalue. That is, <span class="math notranslate nohighlight">\(\lambda_{\min}(L)=0\)</span>. The next eigenvalue, <span class="math notranslate nohighlight">\(\lambda_2\)</span>, will then need to be positive. This first positive eigenvalue is what we call the “Fiedler value” after the famous mathematician Miroslav Fiedler.</p>
+<div class="proof definition admonition" id="definition-6">
+<p class="admonition-title"><span class="caption-number">Definition 65 </span> (Fiedler Value)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(G\)</span> be connected with Laplacian eigenvalues <span class="math notranslate nohighlight">\(0=\lambda_1&lt;\lambda_2\leq \lambda_3\leq \dots\leq \lambda_n\)</span>. We call <span class="math notranslate nohighlight">\(\lambda_2\)</span> the <it>Fiedler value</it>.</p>
+</section>
+</div><p>There are many properties of the Fiedler value that help us obtain approximate solutions to many problems. For example:</p>
+<ol class="arabic simple">
+<li><p>vertex connectivity of a graph</p></li>
+<li><p>bottlenecking of graph</p></li>
+<li><p>expansion properties of a graph</p></li>
+<li><p>and more!</p></li>
+</ol>
+<p>When originally introduced in 1973, this eigenvalue was called the “<it>algebraic connectivity</it>” of the graph due to its similarities to edge and vertex connectivity of graphs. Heuristically, for a connected graph:</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\lambda_2\)</span> close to zero means low connectivity</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lambda_2\)</span> far away from zero means high connectivity</p></li>
+</ol>
+<p>The particularly interesting fact is about its corresponding eigenvector:</p>
+<div class="proof definition admonition" id="definition-7">
+<p class="admonition-title"><span class="caption-number">Definition 66 </span> (Fiedler Vector)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(G=(V,E)\)</span> be a connected simple graph with Laplacian <span class="math notranslate nohighlight">\(L\)</span>. The Fiedler vector <span class="math notranslate nohighlight">\(\vec{x}_2\)</span> is the eigenvector corresponding to <span class="math notranslate nohighlight">\(\lambda_2\)</span> of <span class="math notranslate nohighlight">\(L\)</span>.</p>
+</section>
+</div><p>This eigenvector got its name from Miroslav Fiedler proving the following in 1975:</p>
+<div class="proof theorem admonition" id="theorem-8">
+<p class="admonition-title"><span class="caption-number">Theorem 48 </span> (Graph Partitioning)</p>
+<section class="theorem-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(G=(V,E)\)</span> be a connected simple graph with Laplacian <span class="math notranslate nohighlight">\(L\)</span>. Also, let <span class="math notranslate nohighlight">\(V_{\geq 0}=\{u\in V~|~[\vec{x}_2]_u\geq 0\}\)</span> and <span class="math notranslate nohighlight">\(V_{&lt; 0}=\{u\in V~|~[\vec{x}_2]_u&lt; 0\}\)</span>. Then, the induced subgraphs on <span class="math notranslate nohighlight">\(V_{\geq 0}\)</span> and <span class="math notranslate nohighlight">\(V_{&lt;0}\)</span> are connected.</p>
+</section>
+</div><p>For example, consider the following graph:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.6.png"><img alt="../../_images/w13.6.png" class="align-center" src="../../_images/w13.6.png" style="height: 240px;" />
+</a>
+<br>
+<br>
+<p>This particular graph’s Fiedler vector is:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\vec{x}_2=\begin{bmatrix}
+1\\
+1\\
+0\\
+-1\\
+-1\\
+\end{bmatrix}
+\end{split}\]</div>
+<p>We know <span class="math notranslate nohighlight">\(V_{\geq 0}=\{1,2,3\}\)</span> and <span class="math notranslate nohighlight">\(V_{&lt;0}=\{4,5\}\)</span>. Looking at the induced subgraphs, we see they are connected:</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.7.png"><img alt="../../_images/w13.7.png" class="align-center" src="../../_images/w13.7.png" style="height: 240px;" />
+</a>
+<br>
+<br>
+<p>This idea is the foundation of spectral clutsering. The way spectral clustering works is:</p>
+<ol class="arabic simple">
+<li><p>Take a graph’s Laplacian <span class="math notranslate nohighlight">\(L\)</span> with eigenvalues <span class="math notranslate nohighlight">\(\lambda_1\leq \lambda_2\leq \dots\leq \lambda_n\)</span>.</p></li>
+<li><p>Take the <span class="math notranslate nohighlight">\(m\)</span> first eigenvalues with eigenvectors <span class="math notranslate nohighlight">\(\vec{x}_1,\vec{x}_2,\dots, \vec{x}_m\)</span>.</p></li>
+<li><p>For each vertex’s assignment in these eigenvectors, cluster them using <span class="math notranslate nohighlight">\(k\)</span>-means.</p></li>
+<li><p>Cut up the graph corresponding to these <span class="math notranslate nohighlight">\(m\)</span> clusters.</p></li>
+</ol>
+<p>These clusters that you end up with from spectral clustering are good proxies for communities in the graph! You can’t always guarantee connectedness like we can using the Fiedler vector, but the algorithm works very well.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content\week13"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="w13d1.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 27: Laplacian Matrix</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="w13d3.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lecture 29: Random Graphs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-laplacian-properties">Further Laplacian Properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fiedler-value-fiedler-vector">Fiedler Value &amp; Fiedler Vector</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Garrett Kepler
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

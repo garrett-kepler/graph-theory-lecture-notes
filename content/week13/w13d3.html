@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lecture 29: Random Graphs &#8212; Math 453 Lecture Notes</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/week13/w13d3';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="prev" title="Lecture 28: Laplacian Properties &amp; Fiedler" href="w13d2.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Math 453 Lecture Notes</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Welcome!
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 1--Sets &amp; Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week1/w1d1.html">Lecture 1: Basics of Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week1/w1d2.html">Lecture 2: Basics of Graphs</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 2--Isomorphism &amp; Paths</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week2/w2d1.html">Lecture 3: Isomorphism and Connectedness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week2/w2d2.html">Lecture 4: Paths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week2/w2d3.html">Lecture 5: Trails &amp; Walks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 3--Subgraphs &amp; Graph Parameters</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week3/w3d1.html">Lecture 6: Subgraphs &amp; Colorings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week3/w3d2.html">Lecture 7: Pigeonhole Principle &amp; Its Applications</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 4--Connectivity</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week4/w4d1.html">Lecture 8: Introduction to Connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week4/w4d2.html">Lecture 9: More Connectivity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week4/w4d3.html">Lecture 10: Trees, Forests, &amp; Connectivity</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 5--Trees</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week5/w5d1.html">Lecture 11: More on Trees</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 6--Bipartiteness &amp; Menger's Theorem</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week6/w6d1.html">Lecture 12: Bipartite Graphs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week6/w6d2.html">Lecture 13: Menger’s Theorem &amp; Proof Technique</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week6/w6d3.html">Lecture 14: Menger’s Theorem &amp; Proof</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 7--Introduction to Graph Algorithms</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week7/w7d1.html">Lecture 15: Algorithmic Thinking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week7/w7d2.html">Lecture 16: Kruskal’s Algorithm</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 8--Breadth-First &amp; Depth-First Search</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week8/w8d1.html">Lecture 15: Kruskal’s &amp; Breadth-First Search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week8/w8d2.html">Lecture 16: Breadth-First Search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week8/w8d3.html">Lecture 17: Depth-First Search</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 9--Dijkstra's</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week9/w9d1.html">Lecture 18: Introduction to Dijkstra’s Algorithm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week9/w9d2.html">Lecture 19: Dijkstra’s Algorithm Works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week9/w9d3.html">Lecture 20: Dijkstra’s Algorithm Works (continued)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 10--Network Flows</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week10/w10d1.html">Lecture 21: Network Flows</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 11--Linear Algebra Review</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week11/w11d1.html">Lecture 22: Linear Algebra Review</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week11/w11d2.html">Lecture 23: Linear Algebra Review (continued)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week11/w11d3.html">Lecture 24: Higher Matrix Theory &amp; Adjacency Matrix Intro</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 12--Spectral Graph Theory (Adjacency)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../week12/w12d1.html">Lecture 25: Walks &amp; Eigenvalues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../week12/w12d2.html">Lecture 26: Structure &amp; Eigenvector</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Week 13--Spectral Graph Theory (Laplacian) &amp; Random Graphs</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="w13d1.html">Lecture 27: Laplacian Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="w13d2.html">Lecture 28: Laplacian Properties &amp; Fiedler</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Lecture 29: Random Graphs</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/content/week13/w13d3.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lecture 29: Random Graphs</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-theory">Probability Theory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-builder">Intuition Builder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#erdosrenyi-graphs">Erdős–Rényi Graphs</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-29-random-graphs">
+<h1>Lecture 29: Random Graphs<a class="headerlink" href="#lecture-29-random-graphs" title="Link to this heading">#</a></h1>
+<section id="warmup">
+<h2>Warmup<a class="headerlink" href="#warmup" title="Link to this heading">#</a></h2>
+<div class="proof question admonition" id="question-0">
+<p class="admonition-title"><span class="caption-number">Question 60 </span></p>
+<section class="question-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>Flipping a fair coin, how often would you expect to see heads? Tails?</p></li>
+<li><p>What is the average value you would expect to see when rolling a fair 6-sided dice?</p></li>
+</ol>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ol class="arabic simple">
+<li><p class="sd-card-text">Well, our outcomes are <span class="math notranslate nohighlight">\(\Omega=\{\)</span>heads, tails<span class="math notranslate nohighlight">\(\}\)</span>. With a fair coin, there is equal chance we get heads versus tails. So, we should see heads 50% of the time and tails 50% of the time.</p></li>
+<li><p class="sd-card-text">Well, our outcomes are <span class="math notranslate nohighlight">\(\Omega=\{1,2,3,4,5,6\}\)</span>. With a fair dice, we have an equal chance for each of the sides. So, the average value would be: <span class="math notranslate nohighlight">\(\frac{1+2+3+4+5+6}{6}=\frac{21}{6}=3.5\)</span>.</p></li>
+</ol>
+</div>
+</details></section>
+<section id="probability-theory">
+<h2>Probability Theory<a class="headerlink" href="#probability-theory" title="Link to this heading">#</a></h2>
+<p>You may have some previous experience with probability. Maybe from a statistics course or from a probability section in a discrete mathematics class. Here, we’ll define a few concepts that are fundamental.</p>
+<div class="proof definition admonition" id="definition-1">
+<p class="admonition-title"><span class="caption-number">Definition 67 </span> (Probability)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\Omega=\{\omega_1,\omega_2,\dots, \omega_n\}\)</span> be a set of events (sometimes called the <it>sample space</it>). A <it>probability function over <span class="math notranslate nohighlight">\(\Omega\)</span></it> is a function <span class="math notranslate nohighlight">\(\mathbb{P}:\Omega\to [0,1]\)</span> such that</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbb{P}[\omega_i]\geq 0\)</span> for all <span class="math notranslate nohighlight">\(i=1,2,\dots, n\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\sum\limits_{i=1}^n\mathbb{P}[\omega_i]=1\)</span></p></li>
+</ol>
+</section>
+</div><p>This definition of probability is rather intuitive. We have a set of events, <span class="math notranslate nohighlight">\(\Omega\)</span>. We assign each event a certain chance of occuring. Requirement 1 says this chance must be non-negative. A negative chance of heads versus tails makes no physical sense. Likewise, requirement 2 says the chance that literally any event occurs must be 1. That is, out of all the things to happen, there is a 100% that something will happen.</p>
+<p>The warmup questions are great examples of probability functions. For example, in question 1, the set of events is <span class="math notranslate nohighlight">\(\Omega=\{\)</span>heads, tails<span class="math notranslate nohighlight">\(\}\)</span>. The probability function we mention is <span class="math notranslate nohighlight">\(\mathbb{P}[\)</span> heads <span class="math notranslate nohighlight">\(]=\frac{1}{2}\)</span> and <span class="math notranslate nohighlight">\(\mathbb{P}[\)</span> tails <span class="math notranslate nohighlight">\(]=\frac{1}{2}\)</span>. Note that <span class="math notranslate nohighlight">\(\frac{1}{2}\geq 0\)</span> and <span class="math notranslate nohighlight">\(\frac{1}{2}+\frac{1}{2}=1\)</span>.</p>
+<p>Notice that warmup question 2 has numerical values: integers 1 through 6. In contrast, warmup question 1 does not: heads and tails. It can be convenient to take these non-numerical values and assign them numerical values. This is what we call a <u>random variable</u>. Random variables represent events with numbers.</p>
+<div class="proof definition admonition" id="definition-2">
+<p class="admonition-title"><span class="caption-number">Definition 68 </span> (Random Variables)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\Omega\)</span> be a set of events. A <it>random variable</it> <span class="math notranslate nohighlight">\(X:\Omega\to \mathbb{R}\)</span> is a function that assigns events in <span class="math notranslate nohighlight">\(\Omega\)</span> a real-number value.</p>
+</section>
+</div><p>The triplet <span class="math notranslate nohighlight">\((X,\Omega, \mathbb{P})\)</span> gives <span class="math notranslate nohighlight">\(X\)</span> meaning and context. <span class="math notranslate nohighlight">\(X\)</span> will take in events from <span class="math notranslate nohighlight">\(\Omega\)</span> that have probabilities of occuring according to <span class="math notranslate nohighlight">\(\mathbb{P}\)</span>.</p>
+<p>For example, consider the fair coin flip. Let <span class="math notranslate nohighlight">\(X\)</span> be the random variable</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+X=\begin{cases}
+1~~\text{if heads}\\
+0~~\text{if tails}
+\end{cases}
+\end{split}\]</div>
+<p>This random variable takes in events from <span class="math notranslate nohighlight">\(\Omega=\{\omega_1=\)</span>heads, <span class="math notranslate nohighlight">\(\omega_2=\)</span>tails<span class="math notranslate nohighlight">\(\}\)</span> that have been assigned <span class="math notranslate nohighlight">\(\mathbb{P}[\omega_i]=\frac{1}{2}\)</span>. As such, <span class="math notranslate nohighlight">\(X\)</span> has a <span class="math notranslate nohighlight">\(\frac{1}{2}\)</span> probability of being 1 and being 0.</p>
+<p>Random variables are useful because now we can ask questions about average values. After all, the average of heads and tails makes no sense. But, the average of 0 and 1 does.</p>
+<div class="proof definition admonition" id="definition-3">
+<p class="admonition-title"><span class="caption-number">Definition 69 </span> (Expected Value)</p>
+<section class="definition-content" id="proof-content">
+<p>Let <span class="math notranslate nohighlight">\(\Omega\)</span> be some <u>finite</u> set of events and <span class="math notranslate nohighlight">\(\mathbb{P}\)</span> be some probability function over <span class="math notranslate nohighlight">\(\Omega\)</span>. Let <span class="math notranslate nohighlight">\(X\)</span> be some random variable over <span class="math notranslate nohighlight">\(\Omega\)</span> that takes on value <span class="math notranslate nohighlight">\(x_i\)</span>. Then, we define the <u>expected value</u> of <span class="math notranslate nohighlight">\(X\)</span>, <span class="math notranslate nohighlight">\(\mathbb{E}[X]\)</span>, as</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}[X]=\sum\limits_{i} x_i\cdot\mathbb{P}[X=x_i]
+\]</div>
+</section>
+</div><p>This is the definition we often see in practice. Mainly because we discuss finite, discrete sets of events. For the countably infinite case, the sum just becomes an infinite sum. For the continuous case, instead of sum we use an integral. But, we only need this definition.</p>
+<p>Consider the expected value of the fair coin toss! Again, let <span class="math notranslate nohighlight">\(X\)</span> be the outcome of this toss (1 for heads and 0 for tails). We automatically know the probabilities of <span class="math notranslate nohighlight">\(X\)</span> being a certain value. So,</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}[X]=1\cdot\mathbb{P}[X=1]+0\cdot\mathbb{P}[X=0]=1\cdot\frac{1}{2}+0\cdot\frac{1}{2}=\frac{1}{2}
+\]</div>
+<p>So, the expected value of <span class="math notranslate nohighlight">\(X\)</span> is .5. This has no physical equivalent (if 0 is tails and 1 is heads, what is .5?). But, this still tells us something about the behavior of a coin flip.</p>
+<p>Likewise, let <span class="math notranslate nohighlight">\(X\)</span> now represent the outcome of a fair 6-sided dice roll (<span class="math notranslate nohighlight">\(X=1\)</span> if 1 is rolled, <span class="math notranslate nohighlight">\(X=2\)</span> if 2 is rolled, and so on). Then, the expected value of <span class="math notranslate nohighlight">\(X\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbb{E}[X]&amp;=1\cdot\mathbb{P}[X=1]+2\cdot\mathbb{P}[X=2]+3\cdot\mathbb{P}[X=3]+4\cdot\mathbb{P}[X=4]+5\cdot\mathbb{P}[X=5]+6\cdot\mathbb{P}[X=6]\\
+&amp;= 1\cdot\frac{1}{6}+2\cdot\frac{1}{6}+3\cdot\frac{1}{6}+4\cdot\frac{1}{6}+5\cdot\frac{1}{6}+6\cdot\frac{1}{6}\\
+&amp;= \frac{1}{6}(1+2+3+4+5+6)\\
+&amp;=\frac{1}{6}\cdot 21\\
+&amp;= 3.5
+\end{split}\]</div>
+<p>just like in the warmup. Again, 3.5 has no physical equivalent in a dice roll (there is no 3.5 side of a 6-sided dice). But, again, this tells us something about the behavior of a dice roll.</p>
+<p>One useful property of expectation is “linearity”. That is, for random variables <span class="math notranslate nohighlight">\(X_i\)</span> and scalars <span class="math notranslate nohighlight">\(a_i\)</span>, we have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbb{E}[\sum_{i=1}^ma_iX_i]&amp;=\sum_{i=1}^m\mathbb{E}[a_iX_i]\\
+&amp;=\sum_{i=1}^ma_i\mathbb{E}[X_i]
+\end{split}\]</div>
+</section>
+<section id="intuition-builder">
+<h2>Intuition Builder<a class="headerlink" href="#intuition-builder" title="Link to this heading">#</a></h2>
+<div class="proof question admonition" id="question-4">
+<p class="admonition-title"><span class="caption-number">Question 61 </span></p>
+<section class="question-content" id="proof-content">
+<p>The Pullman Transit will come to a certain stop at 8 minutes and 2 minutes on repeated intervals.</p>
+<br>
+<br>
+<a class="reference internal image-reference" href="../../_images/w13.8.png"><img alt="../../_images/w13.8.png" class="align-center" src="../../_images/w13.8.png" style="height: 120px;" />
+</a>
+<br>
+<br>
+<p>What is the expected value for wait time of bus riders at this stop?</p>
+</section>
+</div><p>A couple of things you need to ask yourself:</p>
+<ol class="arabic simple">
+<li><p>What is your set of outcomes <span class="math notranslate nohighlight">\(\Omega\)</span>?</p></li>
+<li><p>What is your probability <span class="math notranslate nohighlight">\(\mathbb{P}\)</span>?</p></li>
+<li><p>What is your random variable <span class="math notranslate nohighlight">\(X\)</span>?</p></li>
+</ol>
+<p>Let us imagine that someone arrives either in the 8 minute period or the 2 minute period and takes the next bus to arrive. Well, people could show up whenever they like in these waiting periods. So, we might say the average wait time for someone in the 8 minute period is 4 minutes. Likewise, the average wait time for someone in the 2 minute period is 1 minute.</p>
+<ol class="arabic simple">
+<li><p>Well, you have two options: be in the 8 minute period or the 2 minute period. So, one might say that there is a 50% chance of waiting an average of 4 minutes and a 50% chance of waiting an average of 1 minute. So, the expected wait time would be <span class="math notranslate nohighlight">\(\frac{1}{2}\cdot 4+\frac{1}{2}\cdot 1=2+\frac{1}{2}=2.5\)</span>. Great!</p></li>
+<li><p>Well, 8 minutes out of 10 minutes is <span class="math notranslate nohighlight">\(\frac{4}{5}\)</span> and 2 minutes out of 10 minutes is <span class="math notranslate nohighlight">\(\frac{1}{5}\)</span>. So, one might say there is an 80% chance of waiting an average of 4 minutes and a 20% chance of waiting an average of 1 minute. So, the expected wait time would be <span class="math notranslate nohighlight">\(\frac{4}{5}\cdot 4+\frac{1}{5}\cdot 1=\frac{16}{5}+\frac{1}{5}=\frac{17}{5}=3.4\)</span>. A little worse than 2.5…</p></li>
+</ol>
+<p>So, which one’s right? The beauty of this problem is that there is no right answer! We are thinking of the problem in 2 distinctly different ways. We have so many ways to answer the same question. The assumptions we make dictate what our answer will be. We get to choose whatever probabilities we assign to whatever events we choose with whatever random variable we’d like to represent those events. This makes applying statistics difficult, but theoretical results in graph theory fun!</p>
+</section>
+<section id="erdosrenyi-graphs">
+<h2>Erdős–Rényi Graphs<a class="headerlink" href="#erdosrenyi-graphs" title="Link to this heading">#</a></h2>
+<p>Random graphs started with the following model (called the Erdős–Rényi model). We want to form a simple graph on <span class="math notranslate nohighlight">\(n\)</span> vertices. The Erdős–Rényi model works in the following way:</p>
+<ol class="arabic simple">
+<li><p>Take <span class="math notranslate nohighlight">\(n\)</span> vertices labelled <span class="math notranslate nohighlight">\(1,2,3,\dots, n\)</span></p></li>
+<li><p>For each pair of distinct vertices <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span>, add the edge <span class="math notranslate nohighlight">\(\{i,j\}\)</span> with probability <span class="math notranslate nohighlight">\(p\)</span> (<span class="math notranslate nohighlight">\(0\leq p\leq 1\)</span>).</p></li>
+</ol>
+<p>In essence, we are doing a coin flip to decide whether two distinct vertices are connected. This coin flip could be fair or biased depending on our choice of <span class="math notranslate nohighlight">\(p\)</span>. We call these graphs “Erdős–Rényi graphs”. Oftentimes, we denote the random variable representing the resulting graph in this process as <span class="math notranslate nohighlight">\(G(n,p)\)</span>.</p>
+<div class="proof question admonition" id="question-5">
+<p class="admonition-title"><span class="caption-number">Question 62 </span></p>
+<section class="question-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>What is the Erdős–Rényi graph you will get if <span class="math notranslate nohighlight">\(p=1\)</span>?</p></li>
+<li><p>What is the Erdős–Rényi graph you will get if <span class="math notranslate nohighlight">\(p=0\)</span>?</p></li>
+</ol>
+</section>
+</div><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ol class="arabic simple">
+<li><p class="sd-card-text">Well, if there is a 100% chance each edge will be added, this is the complete graph!</p></li>
+<li><p class="sd-card-text">If there is a 0% chance each edge will be added, this is the empty graph!</p></li>
+</ol>
+</div>
+</details><p>Intuitively, if we increase <span class="math notranslate nohighlight">\(p\)</span>, there is a higher chance edges will be added. That is, we should <it>expect</it> there to be more edges. Let us prove this!</p>
+<div class="proof theorem admonition" id="theorem-6">
+<p class="admonition-title"><span class="caption-number">Theorem 49 </span></p>
+<section class="theorem-content" id="proof-content">
+<p>The expected number of edges in an Erdős–Rényi graph on <span class="math notranslate nohighlight">\(n\)</span> vertices and probability <span class="math notranslate nohighlight">\(p\)</span> is <span class="math notranslate nohighlight">\(\binom{n}{2}p\)</span>.</p>
+</section>
+</div><div class="proof admonition" id="proof">
+<p>Proof. Let <span class="math notranslate nohighlight">\(G(n,p)=(V,E)\)</span> be an Erdős–Rényi graph on <span class="math notranslate nohighlight">\(n\)</span> vertices and probability <span class="math notranslate nohighlight">\(p\)</span>. Each possible edge <span class="math notranslate nohighlight">\(\{i,j\}\)</span> that could exist in <span class="math notranslate nohighlight">\(G(n,p)\)</span> is between distinct pairs of vertices. We have <span class="math notranslate nohighlight">\(n\)</span> vertices. So, the number of pairs we could form are <span class="math notranslate nohighlight">\(\binom{n}{2}\)</span>.</p>
+<p>Consider the random variable <span class="math notranslate nohighlight">\(\mathbb{1}_{ij}\)</span> where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbb{1}_{ij}=\begin{cases}
+1&amp;\text{if }\{i,j\}\in E\\
+0&amp;\text{otherwise}
+\end{cases}
+\end{split}\]</div>
+<p>Note that each possible edge <span class="math notranslate nohighlight">\(\{i,j\}\)</span> has probability <span class="math notranslate nohighlight">\(p\)</span> of being added to <span class="math notranslate nohighlight">\(G(n,p)\)</span> (and <span class="math notranslate nohighlight">\(1-p\)</span> of not being added). So, <span class="math notranslate nohighlight">\(\mathbb{1}_{ij}=1\)</span> with probability <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(\mathbb{1}_{ij}=0\)</span> with probability <span class="math notranslate nohighlight">\(1-p\)</span>. Also, note that the sum over the possible edges is equal to the number of edges in <span class="math notranslate nohighlight">\(G(n,p)\)</span>. That is,</p>
+<div class="math notranslate nohighlight">
+\[
+\sum\limits_{\text{possible} \{i,j\}} \mathbb{1}_{ij}= \sum\limits_{\{i,j\}\in E}1+\sum\limits_{\{i,j\}\notin E}0= |E|
+\]</div>
+<p>So, using linearity of expectation,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbb{E}[~|E|~] &amp;= \mathbb{E}\left[\sum\limits_{\text{possible} \{i,j\}} \mathbb{1}_{ij}\right]\\
+&amp;= \sum\limits_{\text{possible} \{i,j\}}\mathbb{E}[\mathbb{1}_{ij}]
+\end{split}\]</div>
+<p>Using our definition of expectation, <span class="math notranslate nohighlight">\(\mathbb{E}[\mathbb{1}_{ij}]=p\cdot 1+(1-p)\cdot 0\)</span>. Thus,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbb{E}[~|E|~]&amp;= \sum\limits_{\text{possible} \{i,j\}}\mathbb{E}[\mathbb{1}_{ij}]\\
+&amp;= \sum\limits_{\text{possible} \{i,j\}} p\cdot 1+(1-p)\cdot 0\\
+&amp;= \sum\limits_{\text{possible} \{i,j\}} p\\
+&amp;= \binom{n}{2}p
+\end{split}\]</div>
+</div>
+<p>This matches our intuition! If I raise the probability that any edge gets added, I should expect more edges. But, the benefit here is that we can quantify that expected value. Again, note that if I set <span class="math notranslate nohighlight">\(p\)</span> to a particular value, there may be no graph that has that number of edges. This expected value may have no actual graph that obtains it just like the 6-sided dice has no 3.5 side. But, we understand something now about the behavior of Erdős–Rényi graphs.</p>
+<p>This is the simplest form of random graphs. You can imagine your own and explore some other examples. One natural extension of this model is the <u>Stochastic Block Model</u>. It works in the following way:</p>
+<ol class="arabic simple">
+<li><p>Take <span class="math notranslate nohighlight">\(n\)</span> labelled vertices and group them into <span class="math notranslate nohighlight">\(k\)</span> communities.</p></li>
+<li><p>For each pair of communities <span class="math notranslate nohighlight">\(I\)</span> and <span class="math notranslate nohighlight">\(J\)</span>, add an edge between a member of <span class="math notranslate nohighlight">\(I\)</span> with a member of <span class="math notranslate nohighlight">\(J\)</span> with probability <span class="math notranslate nohighlight">\(p_{IJ}\)</span>.</p></li>
+</ol>
+<p>You could try working out the following:</p>
+<div class="proof question admonition" id="question-7">
+<p class="admonition-title"><span class="caption-number">Question 63 </span></p>
+<section class="question-content" id="proof-content">
+<ol class="arabic simple">
+<li><p>What is the expected number of edges in a Stochastic Block Model graph?</p></li>
+<li><p>What is the expected number of triangles in an Erdős–Rényi graph? Quadrilaterals?</p></li>
+<li><p>What is the expected largest adjacency matrix eigenvalue of an Erdős–Rényi graph? Smallest?</p></li>
+</ol>
+</section>
+</div></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content\week13"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="w13d2.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 28: Laplacian Properties &amp; Fiedler</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warmup">Warmup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#probability-theory">Probability Theory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#intuition-builder">Intuition Builder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#erdosrenyi-graphs">Erdős–Rényi Graphs</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Garrett Kepler
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
